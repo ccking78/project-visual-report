@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m2 9 14-7 14 7-14 7z"/><path d="m3 15 13 7 13-7M3 22l13 7 13-7" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round" fill="none"/></svg><b id="brand"></b><span id="label"></span></div>
+  <nav aria-label="页面"></nav>
+  <div class="tools"><button id="view"></button><button id="theme" title="切换深浅主题 (T)"></button><button id="screen" title="切换全屏 (F)">⛶ 全屏</button></div>
+</header>
+<div id="trail"></div>
+<main id="main" tabindex="-1"></main>
+<footer><div class="progress"><i></i></div><div id="device"></div><span class="keys">← → 翻页　T 主题　F 全屏</span><button id="hint">讲解提示</button><div class="space"></div><button id="prev">← 上一页</button><b id="counter" aria-live="polite"></b><button id="next">下一页 →</button></footer>
+</div>
+<dialog aria-labelledby="dialogTitle"><div class="dlghead"><strong id="dialogTitle"></strong><button id="close">关闭 ×</button></div><div id="detail"></div></dialog>
+<noscript>请在允许本地 JavaScript 的浏览器中打开这个文件。</noscript>
+<script type="application/json" id="project">@@JSON@@</script>
+<script>@@JS@@</script>
+</body></html>

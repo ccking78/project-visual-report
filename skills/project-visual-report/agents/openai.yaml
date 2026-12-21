@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目可视化与交互汇报"
+  short_description: "梳理业务逻辑、功能、数据、架构与闭环，生成三端可用的交互式 HTML 汇报"
+  default_prompt: "请用 $project-visual-report 读项目材料、核对证据，把业务逻辑和实现过程做成可交互的单文件 HTML，并实测手机、平板和电脑。"
