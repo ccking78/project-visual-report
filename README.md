@@ -2,7 +2,13 @@
 
 **Project Visual Report** 是一个 Codex Skill。它从一笔业务出发，梳理角色、规则、实现和数据，再做成可以离线打开的单文件 HTML。现场可以按页讲，读者也能从全景图点进任一场景，沿着功能、架构和业务闭环追到依据。
 
-[下载 v2.1.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/project-visual-report.zip) · [下载维修数据示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [下载五页完整示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
+[下载 v2.3.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/project-visual-report.zip) · [下载维修数据示例（v2.1.0 兼容汇报）](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [下载五页完整示例（v2.1.0 兼容汇报）](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
+
+## v2.3.0：项目拆解与数据维度
+
+v2.2 的项目拆解能力已包含在本版：结构化项目档案、路径与依据关联、诊断与变更影响。v2.3 将数据维度与数据分析分开，提供七个模块（全景蓝图、场景拆解、技术架构、数据维度、规则推演、数据分析、进度与诊断），并支持独立的双模块数据页。数据维度提供全景、关系、流转和应用四种视图，支持对象联动、时点回放、指标反查和缺数据提示。原有汇报模式与兼容入口保持不变。
+
+[下载七模块会议室预约示例](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/room-booking-review.html) · [下载双模块数据专题示例](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/room-booking-data.html)
 
 ## 先试一组数据
 
@@ -30,7 +36,7 @@
 
 ## 在 Codex 中使用
 
-解压 [Skill 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/project-visual-report.zip)，将其中的 `project-visual-report` 整个目录放入技能目录，例如 `$CODEX_HOME/skills/`。确认文件路径为 `$CODEX_HOME/skills/project-visual-report/SKILL.md`。重新打开 Codex 后，在项目中试试下面两种请求。
+解压 [Skill 安装包 v2.3.0](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/project-visual-report.zip)，将其中的 `project-visual-report` 整个目录放入技能目录，例如 `$CODEX_HOME/skills/`。确认文件路径为 `$CODEX_HOME/skills/project-visual-report/SKILL.md`。重新打开 Codex 后，在项目中试试下面两种请求。
 
 **项目探索**
 
@@ -57,6 +63,15 @@ python -B -X utf8 skills/project-visual-report/scripts/compose.py examples/repai
 ```sh
 python -B -X utf8 skills/project-visual-report/scripts/build.py skills/project-visual-report/assets/example.json campus.html
 ```
+
+**项目拆解与独立数据页。** 使用仓库提供的虚构会议室预约档案。以下命令从 skills/project-visual-report 目录运行；输出文件名需未被占用。
+
+```sh
+python -I -B -X utf8 scripts/data_atlas.py assets/map-example.json assets/atlas-example.json --html review.html
+python -I -B -X utf8 scripts/data_atlas.py assets/map-example.json assets/atlas-example.json --data-only --html data.html
+```
+
+打开生成的 HTML，切换四个数据视图并从对象追到功能；示例没有经营样本，所以分析区会明确提示证据缺口。[项目拆解](skills/project-visual-report/references/decompose.md) · [项目档案](skills/project-visual-report/references/project-map.md) · [数据档案](skills/project-visual-report/references/atlas.md)。
 
 ### 检查交互
 

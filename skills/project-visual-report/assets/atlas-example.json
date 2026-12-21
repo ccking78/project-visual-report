@@ -1,0 +1,104 @@
+{
+  "project": "room-booking",
+  "version": "样例 1.1",
+  "initial": "slot",
+  "objects": [
+    {
+      "id": "slot",
+      "name": "预约时段",
+      "kind": "虚构示例",
+      "layer": "申请",
+      "summary": "一间会议室的一次申请",
+      "grain": "一间会议室的一次申请",
+      "key": "房间、日期和时段",
+      "fields": "起止时刻",
+      "source": "预约样例",
+      "update": "提交时核对",
+      "access": "演示数据",
+      "quality": "开始早于结束，同一申请只计一次",
+      "node": "request",
+      "refs": [
+        "rules"
+      ]
+    },
+    {
+      "id": "check",
+      "name": "交集判定",
+      "kind": "虚构示例",
+      "layer": "核验",
+      "summary": "一次冲突判断",
+      "grain": "一次冲突判断",
+      "key": "房间、日期和时段",
+      "fields": "比较端点、判定",
+      "source": "预约样例",
+      "update": "提交时核对",
+      "access": "演示数据",
+      "quality": "开始早于结束，同一申请只计一次",
+      "node": "overlap",
+      "refs": [
+        "rules"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "a": "slot",
+      "b": "check",
+      "card": "1:1",
+      "type": "概念",
+      "on": "同一次判断中的申请标识",
+      "rule": "本例限定一次提交，重试须另记",
+      "refs": [
+        "rules"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "overlap",
+      "name": "冲突检查"
+    }
+  ],
+  "uses": [
+    {
+      "object": "slot",
+      "feature": "overlap",
+      "kind": "直接",
+      "why": "与既有预订比起止时间",
+      "missing": "缺少端点就不能判断",
+      "refs": [
+        "rules"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "review",
+      "name": "检查交集",
+      "scope": "虚构预约",
+      "steps": [
+        {
+          "object": "slot",
+          "name": "读申请",
+          "method": "核对起止",
+          "out": "有效时段",
+          "fail": "缺少时刻退回",
+          "refs": [
+            "rules"
+          ]
+        },
+        {
+          "object": "check",
+          "name": "比对区间",
+          "method": "比较两组端点",
+          "out": "相接或重叠",
+          "fail": "冲突时更换时段",
+          "refs": [
+            "cases"
+          ]
+        }
+      ]
+    }
+  ],
+  "gap": "仅有教学用边界案例，没有可比经营样本。"
+}

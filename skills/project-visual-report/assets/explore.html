@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>项目拆解</title><style>
+/*THEME*/
+*{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(color-mix(in srgb,var(--teal) 10%,transparent) 1px,transparent 1.3px) 0 0/22px 22px,var(--bg);color:var(--ink)}
+button,input{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:8px;background:var(--inner);cursor:pointer;font-weight:600;padding:7px 12px;line-height:1.5;text-align:left}
+button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--panel))}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+header,.flex,.tabs,.lead,.tools,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.flex,.lead,.foot{justify-content:space-between}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:13px max(2.4vw,calc((100vw - 1660px)/2))}
+.logo{font-size:1.17rem;font-weight:800;display:flex;align-items:center;gap:10px}.logo svg{color:var(--teal);flex:none}.logo small{padding-left:13px;border-left:1px solid var(--line);font-weight:500}
+small,.muted,.foot{color:var(--sub);font-size:.89rem}.gold{color:var(--gold)}.teal{color:var(--teal)}.red{color:var(--red)}.green{color:var(--green)}
+main{max-width:1720px;margin:auto;padding:1.55rem 2.4vw 1rem}
+.lead{align-items:flex-end;margin-bottom:1.4rem}.lead section{max-width:75%}.label{color:var(--gold);font-size:.86rem;font-weight:700;letter-spacing:.065em}
+h1{font-size:clamp(1.6rem,2.22vw,2.4rem);line-height:1.28;margin:6px 0}h2{font-size:1.2rem}h3{font-size:1.05rem}
+#scope{max-width:30em;text-align:right}.cols{display:grid;grid-template-columns:minmax(208px, .73fr) minmax(320px, 1.6fr) minmax(350px, 1.3fr);gap:var(--gap);align-items:start}
+.panel,dialog{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden}
+.pad,.hd,.segment{padding:1.15rem}.hd{border-bottom:1px solid var(--line);background:var(--inner)}.segment+.segment{border-top:1px solid var(--line)}
+input{background:var(--base);width:100%;border:1px solid var(--line);border-radius:8px;font-size:.94rem;padding:.72rem .85rem}
+#hits:empty{display:none}.stack{display:grid;gap:9px}.menu{width:100%;font-size:.96rem;padding:10px 11px;display:grid;gap:3px;background:var(--base)}.menu small{font-size:.82rem;font-weight:500}
+.menu[aria-pressed=true]{box-shadow:inset 3px 0 var(--teal)}.segment h3,.segment .flex{margin-bottom:.75rem}
+.flow{display:flex;flex-direction:column;padding:1.2rem}
+.step{padding:1rem 1.05rem;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px;border-radius:12px;background:var(--base);width:100%}
+.step .num{font:700 .92rem/2.3 ui-monospace,Consolas,monospace;text-align:center;border-radius:10px;width:2.3em;color:var(--teal);background:var(--inner)}
+.step .flex{justify-content:flex-start;gap:6px 10px}.step .muted{margin-top:.34rem;display:block;font-weight:500}.step b{font-size:1.06rem}
+.step[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 10%,var(--panel));color:var(--gold);border-color:var(--gold)}
+.step[aria-pressed=true] .num{background:var(--gold);color:var(--bg)}
+.status{font-size:.78rem;padding:2px 8px;border:1px solid currentColor;border-radius:99px;margin-left:auto}
+.wire{position:relative;display:flex;align-items:center;min-height:2.45rem;margin-left:2.08rem;padding:6px 5px 6px 1.7rem;border:none;background:none;color:var(--teal);font-size:.86rem}
+.wire:before{content:"";position:absolute;left:0;top:0;bottom:4px;border-left:2px solid currentColor}
+.wire:after{content:"";position:absolute;bottom:0;left:-4px;border-top:7px solid currentColor;border-inline:5px solid transparent}
+.wire.soft{color:var(--gold)}.wire.soft:before{border-left-style:dashed}
+.wire:hover:not(:disabled){background:transparent;text-decoration:underline}
+.legend{display:flex;gap:12px;font-size:.8rem;color:var(--sub)}
+#focus{scroll-margin-top:12px}.caption{font-size:.89rem;line-height:1.7;color:var(--sub);margin-top:7px}
+.tabs{gap:6px;padding:7px 1rem;border-bottom:1px solid var(--line)}.tabs button{background:transparent;color:var(--sub);border-color:transparent;font-size:.91rem;padding:6px 9px}
+.part{display:grid;gap:.35rem;padding-bottom:.93rem;border-bottom:1px solid var(--line);margin-bottom:.93rem}
+.part:last-child{border-bottom:0;padding:0;margin:0}.part p,.card p,dialog p{font-size:.95rem;line-height:1.72;white-space:pre-wrap}
+.part>b{color:var(--teal);font-size:.92rem}
+.jump{font-size:.91rem;width:100%;display:grid;gap:5px;margin-top:7px}.jump small{font-weight:500}
+.card{background:var(--base);border-radius:10px;padding:1rem;border-left:3px solid var(--teal);display:grid;gap:8px}.card+.card{margin-top:10px}.card.warn{border-color:var(--gold)}
+.card strong{font-size:.88rem;color:var(--gold)}.card button{justify-self:start}.card p b{color:var(--teal);font-size:.86rem}
+.foot{padding:17px 0;gap:12px}.foot span{max-width:80%}.foot button{color:var(--teal)}
+dialog{width:min(660px,94vw);max-height:87dvh;overflow:auto;padding:0;color:var(--ink)}dialog::backdrop{background:#020b10aa;backdrop-filter:blur(5px)}
+dialog .hd{position:sticky;top:0}dialog .pad{display:grid;gap:14px}
+@media(max-width:1150px){.cols{grid-template-columns:1.1fr 1fr}#nav{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1fr}#nav .segment+.segment{border-top:0;border-left:1px solid var(--line)}.lead section{max-width:100%}#scope{text-align:left;max-width:none}.lead{gap:5px}}
+@media(max-width:740px){
+header{padding:12px}.logo{width:100%;font-size:16px}.tools{gap:6px}.tools button{font-size:13px;padding:7px 10px}
+main{padding:15px 11px}.cols{display:flex;flex-direction:column}.panel{width:100%}#nav{display:block}#nav .segment+.segment{border-left:0;border-top:1px solid var(--line)}
+#nav .segment,.pad,.hd,.flow{padding:12px}.lead{margin-bottom:12px}.step{gap:9px;padding:12px}.wire{margin-left:1.9rem}
+#routes,#issues{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+.menu{padding:8px 9px}.step b{font-size:1rem}.legend{gap:8px}.tabs{padding:7px;gap:2px}.tabs button{font-size:13px;flex:1;padding:6px 1px;text-align:center}
+.foot span{max-width:100%}.status{margin-left:0}.step .flex{gap:5px}#nav .segment h3{font-size:.95rem;margin-bottom:7px}
+}
+.edgewhy{background:transparent;border:none;font-size:.83rem;color:var(--teal);padding:5px 0}.accent{color:var(--teal);margin-top:8px}.menu+.menu{margin-top:5px}.stack .menu+.menu{margin-top:0}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--panel))}.lead h1{text-wrap:balance}
+@media(max-width:740px){.lead h1{font-size:clamp(19px,5.5vw,23px)}#nav .segment{padding:10px}#nav .menu small{display:none}#nav .menu{font-size:13.5px;min-height:44px}#nav .menu[aria-pressed=true]{background:var(--inner)}#issues .menu small{display:block}#hits .menu small{display:block}#nav #hits:empty{margin:0!important}}
+</style></head>
+<body>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h8l7 16h7M4 23h8L19 7h7"/><circle cx="5" cy="7" r="3" fill="currentColor"/><circle cx="25" cy="23" r="3" fill="var(--gold)" stroke="var(--gold)"/></svg><span id="title"></span><small>项目拆解</small></div>
+<div class="tools"><button id="back">← 返回</button><button id="home">复原</button><button id="diff" hidden>版本变化</button><button id="theme">☀ 浅色</button></div></header>
+<main>
+<div class="lead"><section><div class="label" id="unit"></div><h1 id="question"></h1><p class="muted" id="subject"></p></section><small id="scope"></small></div>
+<div class="cols">
+<nav class="panel" id="nav" aria-label="项目导航">
+<div class="segment"><h3>查找对象</h3><input aria-label="搜索节点与依据" id="search" type="search" placeholder="功能、公式、函数、证据"><div id="hits" class="stack" style="margin-top:9px"></div></div>
+<div class="segment"><h3>业务路径</h3><div id="routes" class="stack"></div></div>
+<div class="segment"><h3>诊断清单</h3><div id="issues" class="stack"></div></div>
+</nav>
+<section class="panel" id="network"><div class="hd flex"><h2 id="pathName"></h2><div class="legend"><span>实线 · 有据</span><span class="gold">虚线 · 待查</span></div></div><div class="flow" id="path"></div></section>
+<aside id="focus" class="panel"><div id="head" class="hd"></div><div class="tabs" id="tabs"></div><div id="body" class="pad" aria-live="polite"></div></aside>
+</div>
+<div class="foot"><span>选中节点查看实现与依据，点连线核对关系。可用方向键沿路径移动。</span><button data-up>↑ 回到顶部</button></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="hd flex"><h2 id="modalTitle"></h2><button id="close">关闭 ×</button></div><div id="content" class="pad"></div></dialog>
+<script type="application/json" id="archive"><!--PROJECT--></script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id),{map:m,diff}=JSON.parse($('archive').textContent);
+const E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const keyed=a=>new Map(a.map(x=>[x.id,x])),nodes=keyed(m.nodes),edges=keyed(m.edges),evidence=keyed(m.evidence);
+const routes=m.paths.map(p=>({...p,list:[p.start,...p.edges.map(k=>edges.get(k).target)]}));
+const tabs=['业务关系','技术实现','诊断','依据'],historyStack=[];
+const initial=()=>({path:0,index:0,tab:0,q:'',issue:null});
+let state=initial();
+const here=()=>routes[state.path],current=()=>nodes.get(here().list[state.index]);
+const related=id=>m.edges.filter(x=>x.source===id||x.target===id);
+const text=(s,v)=>$(s).textContent=v;
+const tone=s=>({'待核':'gold','已验证':'green','模拟验证':'teal','设计中':'gold','已实现':'green','虚构示例':'teal','已确认问题':'red','风险假设':'gold','证据缺口':'gold'})[s]||'teal';
+const refs=ids=>ids.map(i=>{
+ const e=evidence.get(i);return `<div class="card"><strong>${E(e.title)}</strong><p>${E(e.summary)}</p><small>${E(e.locator)} · ${E(e.scope)}</small></div>`
+}).join('')||'<p class="muted">此处缺少可展示的直接依据。</p>';
+const part=(a,b)=>`<div class="part"><b>${E(a)}</b>${b}</div>`;
+const menu=(att,name,sub,on=false)=>`<button class="menu" ${att} aria-pressed="${on}">${E(name)}<small>${E(sub)}</small></button>`;
+function show(title,body){text('modalTitle',title);$('content').innerHTML=body;$('modal').showModal();$('modal').scrollTop=0}
+function search(){
+ const q=state.q.trim().toLowerCase();
+ $('search').value=state.q;
+ const found=q?m.nodes.filter(n=>JSON.stringify([n,n.refs.map(i=>evidence.get(i)),m.findings.filter(f=>f.node===n.id),related(n.id).map(v=>[v.label,v.reason,v.refs.map(i=>evidence.get(i))])]).toLowerCase().includes(q)):[];
+ $('hits').innerHTML=!q?'':found.map(n=>menu('data-go="'+n.id+'"',n.title,n.kind,n===current())).join('')||'<small>未找到记录</small>';
+}
+function render(){
+ const path=here(),n=current(),problems=m.findings.filter(x=>x.node===n.id);
+ text('question',path.question);text('unit',path.unit);text('subject',path.scope);text('pathName',path.title);
+ $('back').disabled=!historyStack.length;search();
+ $('routes').innerHTML=routes.map((p,i)=>menu('data-path="'+i+'"',p.title,p.list.length+' 步 · '+p.unit,i===state.path)).join('');
+ $('issues').innerHTML=m.findings.map(f=>menu('data-finding="'+f.id+'"',f.title,f.kind,state.issue===f.id)).join('')||'<small>当前材料中暂无诊断条目。</small>';
+ $('path').innerHTML=path.list.map((id,i)=>{
+ const v=nodes.get(id),e=edges.get(path.edges[i]);
+ const link=e?`<button class="wire ${e.basis==='有据'?'':'soft'}" data-edge="${e.id}">${E(e.label)} · ${e.kind}${e.basis==='有据'?'':' · '+e.basis} ↗</button>`:'';
+ return `<button data-step="${i}" class="step" aria-pressed="${state.index===i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><span class="flex"><b>${E(v.title)}</b><span class="status ${tone(v.state)}">${v.state}</span></span><span class="muted">${E(v.summary)}</span></span></button>${link}`;
+ }).join('');
+ $('head').innerHTML=`<div class="flex"><span class="label">${E(n.kind)}</span><small>${state.index+1} / ${path.list.length}</small></div><h2 style="margin-top:6px">${E(n.title)}</h2><p class="caption">${E(n.summary)}</p>`;
+ $('tabs').innerHTML=tabs.map((t,i)=>`<button data-tab="${i}" aria-pressed="${i===state.tab}">${t}${i===2&&problems.length?' '+problems.length:''}</button>`).join('');
+ let content='';
+ if(state.tab===0){
+ for(const incoming of [true,false]){
+  const group=related(n.id).filter(e=>incoming?e.target===n.id:e.source===n.id);
+  if(!group.length)continue;
+  content+=part(incoming?'上游对象':'下游对象',group.map(e=>{
+   let other=nodes.get(incoming?e.source:e.target);
+   return `<button class="jump" data-go="${other.id}">${incoming?'← ':'→ '}${E(other.title)}<small>${E(e.label)} · ${e.kind} · ${e.basis}</small></button><button class="edgewhy" data-edge="${e.id}">核对关联依据 ↗</button>`;
+  }).join(''));
+ }
+ const also=routes.map((r,i)=>i!==state.path&&r.list.includes(n.id)?menu('data-also="'+i+'"',r.title,'定位同一对象 →'):'').join('');
+ if(also)content+=part('其他关联路径',also);
+ if(!content)content=part('当前边界','<p>尚无可展示的上下游关系。</p>');
+ content+='<button class="accent" data-tabjump="1">查看技术实现 →</button>';
+ }else if(state.tab===1){
+   content=Object.entries(n.details).map(([a,b])=>part(a,'<p>'+E(b)+'</p>')).join('')+'<button class="accent" data-tabjump="3">回查依据 →</button>';
+ }else if(state.tab===2){
+   const list=problems.sort((a,b)=>Number(b.id===state.issue)-Number(a.id===state.issue));
+   content=list.map(f=>`<div class="card warn"><b class="${tone(f.kind)}">${f.kind} · ${E(f.title)}</b>${[['预期',f.expected],['观察',f.observation],['影响',f.impact],['怎么查',f.check],['通过条件',f.accept]].filter(x=>x[1]).map(([k,v])=>`<p><b>${k}　</b>${E(v)}</p>`).join('')}<button data-why="${f.id}">核对诊断依据 ↗</button></div>`).join('')||'<p class="muted">此节点暂无诊断记录，仍以验证范围为准。</p>';
+   const dep=related(n.id).filter(e=>e.source===n.id&&e.kind==='依赖');
+   if(dep.length)content+=`<div style="margin-top:16px"><b>改动后优先复查</b>${dep.map(e=>menu('data-edge="'+e.id+'"',nodes.get(e.target).title,e.basis+' · '+e.reason)).join('')}</div>`;
+ }else content=refs(n.refs);
+ $('body').innerHTML=content;
+}
+function go(patch,area='focus'){
+ if($('modal').open)$('modal').close();
+ historyStack.push({...state,y:scrollY});state={...state,...patch,issue:patch.issue??null};
+ render();if(area==='top')window.scrollTo(0,0);else if(innerWidth<=740||$(area).getBoundingClientRect().top<0||$(area).getBoundingClientRect().top>innerHeight-180)$(area).scrollIntoView({block:'start'});
+}
+function locate(id,tab=0,issue=null){
+ const path=here().list.includes(id)?state.path:routes.findIndex(p=>p.list.includes(id));
+ go({path,index:routes[path].list.indexOf(id),tab,issue});
+}
+function showEdge(k){
+ const e=edges.get(k),a=nodes.get(e.source),b=nodes.get(e.target);
+ show(e.label,`<b>${E(a.title)} → ${E(b.title)}</b><p>${e.kind} · ${e.basis}</p><p>${E(e.reason)}</p>${refs(e.refs)}<div class="tools"><button data-go="${a.id}">查看上游</button><button data-go="${b.id}">查看下游</button></div>`);
+}
+function back(){
+ if(!historyStack.length)return;
+ const {y,...old}=historyStack.pop();state=old;render();scrollTo(0,y)
+}
+$('search').addEventListener('input',e=>{state.q=e.target.value;search()});
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ const k=b.dataset;
+ if('step'in k)go({index:+k.step,tab:0});
+ else if('path'in k)go({path:+k.path,index:0,tab:0},'network');
+ else if('also'in k)go({path:+k.also,index:routes[+k.also].list.indexOf(current().id),tab:0},'network');
+ else if('tab'in k||'tabjump'in k)go({tab:+(k.tab??k.tabjump)});
+ else if('go'in k)locate(k.go);
+ else if('finding'in k){const f=m.findings.find(x=>x.id===k.finding);locate(f.node,2,f.id)}
+ else if('edge'in k)showEdge(k.edge);
+ else if('why'in k){const f=m.findings.find(x=>x.id===k.why);show(f.title,refs(f.refs))}
+ else if('up'in k)scrollTo(0,0);
+ else if(b.id==='theme'){
+  const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';text('theme',h.dataset.theme==='dark'?'☀ 浅色':'☾ 深色')
+ }else if(b.id==='close')$('modal').close();
+ else if(b.id==='back')back();
+ else if(b.id==='home'){state=initial();historyStack.length=0;render();scrollTo(0,0)}
+ else if(b.id==='diff'){
+  const groups={nodes:'对象',edges:'关系',paths:'路径',evidence:'证据',findings:'诊断'},verbs={added:'新增',changed:'变动',removed:'移出档案'};
+  let blocks='';
+  for(const [g,values] of Object.entries(diff))for(const [key,ids] of Object.entries(values)){
+    if(ids.length)blocks+=part(groups[g]+' · '+verbs[key],'<p>'+ids.map(id=>E(m[g].find(o=>o.id===id)?.title||id)).join('、')+'</p>');
+  }
+  show('档案变化','<p>按稳定编号比较。移出档案不代表功能已下线，证据变动也可能来自资料补全。</p>'+(blocks||'<small>各类条目无结构变化</small>'));
+ }
+ if(!b.isConnected&&event.detail===0){
+  const attr=Array.from(b.attributes).find(a=>a.name.startsWith('data-'));
+  if(attr)document.querySelector('['+attr.name+'="'+attr.value+'"]')?.focus({preventScroll:true});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if($('modal').open||e.target.tagName==='INPUT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  const i=state.index+(e.key==='ArrowRight'?1:-1);
+  if(i>=0&&i<here().list.length)go({index:i,tab:0})
+ }else if(e.key==='Escape')back()
+});
+text('title',m.title);document.title=m.title+' · 项目拆解';text('scope',m.version+' · '+m.scope);$('diff').hidden=!diff;render();
+
+</script></body></html>
