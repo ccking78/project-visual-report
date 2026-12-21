@@ -6,9 +6,9 @@
 
 **让 AI 开发的项目，不只做得出来，更能让人看懂、讲清、回查。**
 
-面向 Codex 的开源 Skill，将业务、技术、数据与证据组织为可离线打开的交互 HTML。
+面向多种 Agent 平台的开源 Skill，将业务、技术、数据与证据组织为可离线打开的交互 HTML。
 
-[下载 v2.3.0](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/project-visual-report.zip)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
+[下载 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 代码写完后，团队还要接手，评审还要理解，结论还要经得起追问。
 
-**Project Visual Report** 让 Codex 从项目材料出发，完成三个环节：
+**Project Visual Report** 让 AI Agent 从项目材料出发，完成三个环节：
 
 | 01　读懂 | 02　串联 | 03　表达 |
 | --- | --- | --- |
@@ -64,9 +64,19 @@
 
 ## 快速开始
 
-**1. 下载并安装。** [下载 v2.3.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/project-visual-report.zip)，解压，把 `project-visual-report` 放进 `$CODEX_HOME/skills/`（或当前 Codex 技能目录）。确认其中有 `SKILL.md` 后重新打开 Codex。
+**1. 下载并安装。** [下载 v2.4.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)，保留完整的 `project-visual-report/` 目录。按宿主的技能入口安装：
 
-**2. 输入任务。** 选择一种模式，把提示词交给 Codex。
+| 平台 | 安装与调用 | 验证范围 |
+| --- | --- | --- |
+| Codex | `.agents/skills/` 或已配置的技能目录；`$project-visual-report` | 原有版本及本版样例回归 |
+| DeepSeek Harness | `.agents/skills/` 或 `~/.dsh/skills/`；`/project-visual-report` | 0.3.0-rc.2 本机原生插件隔离加载和内置 Python 构建；浏览器另在独立环境检查 |
+| Claude Code | `.claude/skills/` 或 `~/.claude/skills/`；`/project-visual-report` | 安装说明，客户端待实测 |
+| Claude 网页／桌面 | 在技能管理中导入 ZIP，需开放技能及代码执行 | 安装说明，客户端待实测 |
+| 豆包工作电脑版 | 如有「技能 → 添加 → 上传技能」入口，按客户端提示导入 | 安装说明，客户端待实测 |
+
+[跨平台使用与验收](skills/project-visual-report/references/portability.md)包含环境降级方式和本地自检。未进行在线模型自主生成对比，也未完成所有客户端的端到端实测。
+
+**2. 输入任务。** 选择一种模式，把提示词交给已安装该 Skill 的 Agent（下方以 Codex 的调用语法为例）。
 
 | 项目拆解 | 交互汇报 |
 | --- | --- |
@@ -74,12 +84,20 @@
 
 **3. 打开结果并验收。** 直接在浏览器打开 HTML，逐一核对交互、引用与数据，确认对外分享范围。
 
-想先试用而不提供自己的项目？安装包之外，仍备有独立的公开入门文件： [七模块拆解](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/room-booking-review.html) · [数据专题](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/room-booking-data.html) · [完整汇报](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/campus-lighting.html) · [数据对照](https://github.com/ccking78/project-visual-report/releases/download/v2.3.0/repair-dimensions.html)。
+想先试用而不提供自己的项目？安装包之外，仍备有独立的公开入门文件： [七模块拆解](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-review.html) · [数据专题](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-data.html) · [完整汇报](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/campus-lighting.html) · [数据对照](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/repair-dimensions.html)。
 
 <details>
 <summary><strong>开发者：从源码复现与检查交互</strong></summary>
 
-构建使用 Python 标准库，默认不会覆盖已有输出。
+构建使用 Python 标准库，默认不会覆盖已有输出。首次迁移可在技能目录下运行自检；浏览器测试另需 Playwright 和 Chrome/Chromium，输出目录需尚不存在：
+
+```sh
+python -B -X utf8 scripts/portable.py
+python -B -X utf8 scripts/portable.py --samples ../pvr-samples
+python -B -X utf8 scripts/portable.py --samples ../pvr-ui --ui
+```
+
+仅 `ui: passed` 表示三份内置样例的九组浏览器检查全部通过。
 
 项目拆解与独立数据页（在 `skills/project-visual-report` 内运行）：
 
@@ -117,6 +135,7 @@ python -B -X utf8 skills/project-visual-report/scripts/audit.py campus.html --sh
 
 | 主题 | 文档 |
 | --- | --- |
+| 跨平台安装与自检 | [跨平台使用与验收](skills/project-visual-report/references/portability.md) |
 | 理解和拆解项目 | [业务拆解方法](skills/project-visual-report/references/method.md) · [项目拆解](skills/project-visual-report/references/decompose.md) · [项目档案](skills/project-visual-report/references/project-map.md) |
 | 数据与证据 | [数据关系与经营对照](skills/project-visual-report/references/dimensions.md) · [数据档案](skills/project-visual-report/references/atlas.md) |
 | 交互汇报 | [学习参考作品](skills/project-visual-report/references/presentation.md) · [制作与验收](skills/project-visual-report/references/production.md) · [兼容构建说明](skills/project-visual-report/references/build.md) |
@@ -129,6 +148,7 @@ python -B -X utf8 skills/project-visual-report/scripts/audit.py campus.html --sh
 
 ## 版本演进
 
+- **[v2.4.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.4.0)**：新增跨宿主安装说明、离线能力自检、三份样例构建与九组交互检查；两种模式的功能、样式及原有生成器保持不变。
 - **[v2.3.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.3.0)**：包含 v2.2 项目档案、路径依据及诊断影响分析；新增独立数据维度和数据分析、四视图、对象联动、时点回放与指标反查，保留原汇报模式。
 - **[v2.1.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.1.0)**：数据关系、经营对照和交互验收。[原维修示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [原五页示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
 - **[v1.0.0](https://github.com/ccking78/project-visual-report/releases/tag/v1.0.0)**：初版项目可视化与交互汇报。
