@@ -1,0 +1,126 @@
+{
+  "steps": [
+    {
+      "visible": [
+        "[data-pvd-object=ticket]"
+      ],
+      "text": {
+        ".pvd-explain": [
+          "报修工单",
+          "区域＋工单号"
+        ]
+      },
+      "shot": "relations"
+    },
+    {
+      "click": "[data-pvd-object=visit]",
+      "text": {
+        ".pvd-explain": [
+          "到场记录",
+          "首次有效到场"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-axis=\"0\"]",
+      "shown": {
+        "[data-pvd-row]": 2
+      },
+      "text": {
+        ".pvd": [
+          "33.33%",
+          "66.67%",
+          "−100 个百分点"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-row=\"1\"]",
+      "text": {
+        ".pvd-explain": [
+          "南区",
+          "−100 个百分点",
+          "1 / 1 行有效"
+        ]
+      },
+      "shot": "comparison"
+    },
+    {
+      "click": "[data-pvd-measure=\"1\"]",
+      "text": {
+        ".pvd-explain": [
+          "南区",
+          "70分钟",
+          "+45分钟"
+        ]
+      }
+    },
+    {
+      "click": "#theme",
+      "visible": [
+        "[data-theme=light]"
+      ]
+    },
+    {
+      "click": "[data-pvd-row=\"0\"]"
+    },
+    {
+      "click": "[data-pvd-pin]",
+      "text": {
+        ".pvd": [
+          "北区",
+          "自助",
+          "电话"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-row=\"1\"]",
+      "text": {
+        ".pvd-explain": [
+          "不可比",
+          "0 / 1 行有效"
+        ]
+      },
+      "shot": "missing"
+    },
+    {
+      "click": "[data-pvd-trace]",
+      "visible": [
+        "[data-pvd-object=visit][aria-pressed=true]"
+      ]
+    },
+    {
+      "click": "[data-pvd-view=\"1\"]",
+      "text": {
+        ".pvd-explain": [
+          "不可比"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-clear]",
+      "text": {
+        ".pvd": [
+          "33.33%",
+          "66.67%"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-axis=\"1\"]",
+      "text": {
+        ".pvd": [
+          "自助",
+          "电话"
+        ]
+      }
+    },
+    {
+      "click": "[data-pvd-origin]",
+      "visible": [
+        "[data-pvd-object=ticket][aria-pressed=true]"
+      ]
+    }
+  ]
+}

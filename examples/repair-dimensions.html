@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>维修响应 · 数据关系与经营对照</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1619;--ink:#eaf3f5;--panel:#142429;--line:#29454d;--sub:#abc0c5;--teal:#78cfd3;--gold:#f2b355;--green:#6fd19b;--red:#ff927f}
+    :root[data-theme=light]{color-scheme:light;--bg:#eef3f4;--ink:#112f37;--panel:white;--line:#c4d9dc;--sub:#46636c;--teal:#006b7c;--gold:#935000;--green:#14724e;--red:#ab3620}
+    *{box-sizing:border-box}
+    body{background:var(--bg);color:var(--ink);margin:0;font:clamp(15px,1.12vw,18px)/1.55 system-ui,"Microsoft YaHei",sans-serif}
+    main{width:min(94%,1220px);margin:auto;padding:1.2em 0 3em}
+    header{display:flex;align-items:center;gap:.65em;border-bottom:1px solid var(--line);padding-bottom:.9em}
+    header small,footer{color:var(--sub)}
+    svg{color:var(--teal)}
+    header button{cursor:pointer;font:inherit;font-size:.9em;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.6em;margin-left:auto;padding:.44em 1em}
+    button:focus-visible{outline:2px solid var(--gold)}
+    h1{font-size:clamp(25px,2.6vw,42px);margin:.76em 0 .2em;line-height:1.25}
+    h1 span{color:var(--teal)}
+    p{margin:.4em 0 1.6em;color:var(--sub)} p b{color:var(--gold)}
+    footer{margin-top:1.5em;border-top:1px solid var(--line);padding:1em 0;font-size:.88em}
+    .pvd .pvd-edge{padding:1.3em 0}
+    .pvd .pvd-edge button{font-weight:700}
+    @media(max-width:550px){header small{display:none}h1 span{display:block}h1{font-size:23px}p{font-size:.94em}main{width:93%}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 26h22M6 21v-6M15 21V5M24 21V10" stroke-linecap="round"/></svg>
+    <b>维修响应复盘</b><small>Project Visual Report · 2.1</small>
+    <button id="theme" type="button">浅色</button>
+  </header>
+  <h1>总体准时率提高了，<span>哪个区域却变慢了？</span></h1>
+  <p>先点「到场记录」看返工如何计数，再选「区域」对比两套方案。三张工单中，准时到场的从 <b>1 张增加到 2 张</b>。</p>
+  <style>.pvd{--da:var(--teal,var(--primary,#297b86));--df:var(--gold,var(--accent,#c58222));--ds:var(--panel,var(--surface,transparent));--dl:var(--line,color-mix(in srgb,currentColor 22%,transparent));--dm:var(--sub,var(--muted,currentColor));container-type:inline-size;display:block;flex:1 0 auto;line-height:1.55;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pvd *{box-sizing:border-box;min-width:0}
+.pvd small{font-size:.86em;display:block;color:var(--dm)}
+.pvd button{border:1px solid var(--dl);border-radius:.56em;padding:.5em .77em;cursor:pointer;background:var(--ds);color:inherit;font:inherit;font-size:.94em;line-height:1.42}
+.pvd button:hover,.pvd button[aria-pressed=true]{background:color-mix(in srgb,var(--da) 11%,var(--ds));border-color:var(--da)}
+.pvd button[aria-pressed=true]{box-shadow:inset 0 -2px var(--da);font-weight:700}
+.pvd button:focus-visible{outline:2px solid var(--df);outline-offset:1px}
+.pvd button[data-linked=true]{border-left:4px solid var(--df)}
+.pvd .pvd-top,.pvd .pvd-opts{display:flex;flex-wrap:wrap;align-items:center;gap:.45em}
+.pvd .pvd-top{justify-content:space-between;margin-bottom:.73em}
+.pvd .pvd-opts span{margin-inline-end:.45em}
+.pvd .pvd-panes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.1em;align-items:start}
+.pvd .pvd-panes>div{background:var(--ds);border:1px solid var(--dl);border-radius:.9em;padding:1em}
+.pvd .pvd-edge{display:grid;grid-template-columns:1fr minmax(7em,1.2fr) 1fr;gap:.65em;align-items:stretch;text-align:center;padding:.55em 0;border-top:1px solid var(--dl)}
+.pvd .pvd-edge>div{display:flex;flex-direction:column;justify-content:center}
+.pvd .pvd-edge strong{color:var(--dm)}
+.pvd .pvd-edge[data-relevant=true] strong,.pvd .pvd-explain>strong:first-child{color:var(--df)}
+.pvd .pvd-edge+.pvd-top{border-top:1px solid var(--dl);padding-top:1em}
+.pvd .pvd-explain>div,.pvd .pvd-explain>p{margin:.63em 0;padding-top:.55em;border-top:1px solid var(--dl)}
+.pvd .pvd-explain>strong{font-size:1.1em}
+.pvd .pvd-explain b{color:var(--da)}
+.pvd .pvd-line{width:100%;display:grid;align-items:center;grid-template-columns:1fr repeat(3,1.05fr);text-align:right;gap:.6em;padding:.65em .45em;border:1px solid transparent;border-bottom-color:var(--dl)}
+.pvd[data-groups="1"] .pvd-line{grid-template-columns:1fr 1fr}
+.pvd .pvd-line>b{text-align:left}
+.pvd .pvd-line i{display:block;height:4px;background:var(--dm);border-radius:3px;margin:4px 0 0 auto}
+.pvd .pvd-line span:nth-child(3) i{background:var(--da)}
+.pvd .pvd-heading{font-size:.88em;color:var(--dm)}
+.pvd .pvd-fav{color:var(--green,var(--good,#308459))}
+.pvd .pvd-warn{color:var(--red,var(--danger,#c76345))}
+.pvd .pvd-line+small{margin-top:.7em}
+@container (max-width:800px){.pvd .pvd-panes{grid-template-columns:1fr}.pvd .pvd-panes>div{padding:.78em}.pvd .pvd-edge{gap:.4em;grid-template-columns:1fr .92fr 1fr}.pvd button{padding:.54em .5em}}
+@container (max-width:500px){.pvd .pvd-line{font-size:.86em;gap:.35em;padding:.62em .14em}.pvd .pvd-opts{font-size:.94em}.pvd .pvd-edge{font-size:.95em}.pvd button{min-height:38px}.pvd .pvd-line small{font-size:.9em}.pvd .pvd-panes>div{padding:.5em}.pvd .pvd-line span{white-space:normal}}
+
+.pvd .pvd-highlights{margin:0 0 .6em}
+.pvd .pvd-highlights button{font-size:.85em;color:var(--da);text-align:left}
+.pvd .pvd-explain>strong+small:empty{display:none}
+</style><section id="pv-dimensions"></section><script id="pv-dimensions-model" type="application/json">{"scope":"维修演练 · 同一批工单","status":"虚构示例","evidence":"教学用首到记录，按原工单复核","grain":"每张工单每组只计一次","fact":"ticket","objects":[{"id":"ticket","name":"报修工单","grain":"一张工单","key":"区域＋工单号","source":"报修登记","update":"创建时","scenes":[]},{"id":"visit","name":"到场记录","grain":"一次到场","key":"工单号＋事件号","source":"工程师签到","update":"每次到场","scenes":[]}],"links":[{"from":"ticket","to":"visit","on":"区域＋工单号","cardinality":"1:N","rule":"按工单取首次有效到场，返工不重复计数"}],"dimensions":[{"id":"region","name":"区域","object":"ticket"},{"id":"channel","name":"渠道","object":"ticket"}],"metrics":[{"id":"rate","name":"准时率","object":"visit","op":"ratio","unit":"%","rule":"首次准时到场工单数除以全部受理工单数","better":"up"},{"id":"delay","name":"等待中位数","object":"visit","op":"median","unit":"分钟","rule":"按每单首次有效到场计算，无回执单列","better":"down"}],"mode":"paired","labels":["原方案","新方案"],"total":[[[33.33333333333333,3,3,1,3],[66.66666666666666,3,3,2,3]],[[45.0,2,3,null,null],[42,3,3,null,null]]],"axes":[[{"label":"北区","values":[[[0.0,2,2,0,2],[100.0,2,2,2,2]],[[65,1,2,null,null],[36.0,2,2,null,null]]],"split":[[],[{"label":"自助","values":[[[0.0,1,1,0,1],[100.0,1,1,1,1]],[[65,1,1,null,null],[30,1,1,null,null]]]},{"label":"电话","values":[[[0.0,1,1,0,1],[100.0,1,1,1,1]],[[null,0,1,null,null],[42,1,1,null,null]]]}]]},{"label":"南区","values":[[[100.0,1,1,1,1],[0.0,1,1,0,1]],[[25,1,1,null,null],[70,1,1,null,null]]],"split":[[],[{"label":"电话","values":[[[100.0,1,1,1,1],[0.0,1,1,0,1]],[[25,1,1,null,null],[70,1,1,null,null]]]}]]}],[{"label":"自助","values":[[[0.0,1,1,0,1],[100.0,1,1,1,1]],[[65,1,1,null,null],[30,1,1,null,null]]],"split":[[{"label":"北区","values":[[[0.0,1,1,0,1],[100.0,1,1,1,1]],[[65,1,1,null,null],[30,1,1,null,null]]]}],[]]},{"label":"电话","values":[[[50.0,2,2,1,2],[50.0,2,2,1,2]],[[25,1,2,null,null],[56.0,2,2,null,null]]],"split":[[{"label":"南区","values":[[[100.0,1,1,1,1],[0.0,1,1,0,1]],[[25,1,1,null,null],[70,1,1,null,null]]]},{"label":"北区","values":[[[0.0,1,1,0,1],[100.0,1,1,1,1]],[[null,0,1,null,null],[42,1,1,null,null]]]}],[]]}]]}</script><script>;(()=>{
+'use strict';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+function mount(host,report,scene=null){
+ const {objects,links,dimensions,metrics,labels=[],axes}=report;
+ const by=id=>objects.find(o=>o.id===id);
+ const name=id=>esc(by(id).name);
+ let active=report.fact, tab=0,axis=0,metric=0,pin=null,selected=0;
+ const btn=(key,i,label,on,attr='')=>`<button type="button" data-pvd-${key}="${i}" ${attr} aria-pressed="${!!on}">${esc(label)}</button>`;
+ const passive=(key,label)=>`<button type="button" data-pvd-${key}="">${esc(label)}</button>`;
+ const val=(z,m)=>z[0]==null?'—':fmt(z[0])+esc(m.unit);
+ const count=z=>`${fmt(z[1])} / ${fmt(z[2])} 行有效`;
+ const detail=(z,m)=>z[2]===0?'该组无记录':(m.op==='ratio'?`${fmt(z[3])} ÷ ${fmt(z[4])}　`:'')+count(z);
+ function change(pair,m){
+   if(pair.length<2)return '';
+   const [a,b]=pair;
+   if(a[0]==null||b[0]==null)return '<span>不可比</span>';
+   const d=b[0]-a[0],desirable=(d>0)===(m.better==='up');
+   const delta=d===0?'持平':(d>0?'+':'−')+(Math.abs(d)<0.005?'小于 0.005':fmt(Math.abs(d)))+(m.op==='ratio'?' 个百分点':esc(m.unit));
+   return `<strong class="${!d||m.better==='neutral'?'':desirable?'pvd-fav':'pvd-warn'}">${delta}</strong>`;
+ }
+ function relation(){
+   const o=by(active), edges=links.filter(e=>e.from===active||e.to===active);
+   const routes=links.map((e,i)=>{
+     const on=e.from===active||e.to===active;
+     return `<div class="pvd-edge" data-relevant="${on}">${node(e.from)}<div><strong>${esc(e.cardinality)}　→</strong><small>${esc(e.on)}</small></div>${node(e.to)}</div>`;
+   }).join('');
+   function node(id){
+     const obj=by(id);
+     return btn('object',id,obj.name,id===active,`data-linked="${!!scene&&obj.scenes.includes(scene)}"`);
+   }
+   const fields=[['记录粒度',o.grain],['定位字段',o.key],['来源',o.source],['更新时点',o.update],['可见范围',o.access]].filter(x=>x[1]);
+   return `<div class="pvd-panes"><div><div class="pvd-top"><b>对象之间如何关联</b><small>选择对象查看上下游</small></div>
+    ${routes||node(o.id)}
+    <div class="pvd-top"><b>分析维度</b><div class="pvd-opts">${dimensions.map((d,i)=>btn('axis',i,d.name+(axes?' ↗':''),d.object===active)).join('')}</div></div>
+    <div class="pvd-top"><b>经营指标</b><div class="pvd-opts">${metrics.map((m,i)=>btn('measure',i,m.name+(axes?' ↗':''),m.object===active)).join('')}</div></div>
+   </div><div class="pvd-explain" aria-live="polite"><strong>${name(o.id)}</strong>
+    <small>${[...dimensions,...metrics].filter(f=>f.object===o.id).map(f=>esc(f.name)).join(' · ')}</small>
+    ${fields.map(([k,v])=>`<div><small>${k}</small> ${esc(v)}</div>`).join('')}
+    ${edges.map(e=>`<p><b>${name(e.from)} → ${name(e.to)}</b>　${esc(e.rule)}${e.bridge?'　'+esc(e.bridge):''}</p>`).join('')}
+    ${!axes?'<p>待核 · '+esc(report.gap)+'</p>':''}
+   </div></div>`;
+ }
+ function groups(){return pin?axes[pin[0]][pin[1]].split[axis]:axes[axis]}
+ function comparison(){
+   if(!axes)return `<div class="pvd-explain"><b>经营差异待核</b><p>${esc(report.gap)}</p>${metrics.map(m=>`<p>${esc(m.name)}　${esc(m.rule)}</p>`).join('')}</div>`;
+   const m=metrics[metric],rows=groups(),focus=rows[selected],baseline=pin?axes[pin[0]][pin[1]]:null;
+   const totals=(baseline?baseline.values:report.total)[metric];
+   const peak=Math.max(0,...rows.flatMap(r=>r.values[metric].map(v=>Math.abs(v[0]??0))));
+   const control=dimensions.map((d,i)=>pin&&pin[0]===i?'':btn('axis',i,d.name,axis===i)).join('');
+   const radio=metrics.map((v,i)=>btn('measure',i,v.name,metric===i)).join('');
+   const canPin=!pin && focus.split && dimensions.length>1;
+   const chosen=focus.values[metric];
+   const ranked=rows.map((r,i)=>({i,r,v:r.values[metric]})).filter(o=>o.v.every(z=>z[0]!=null));
+   const score=o=>o.v.length===2?o.v[1][0]-o.v[0][0]:o.v[0][0];
+   ranked.sort((l,r)=>score(r)-score(l));
+   const extremes=ranked.length>1 && score(ranked[0])!==score(ranked[ranked.length-1])
+     ?[ranked[0],ranked[ranked.length-1]].map((o,i)=>{
+       const what=(labels.length===2?'差值':'数值')+(i?'最低':'最高');
+       const d=score(o),unit=labels.length===2&&m.op==='ratio'?' 个百分点':m.unit;
+       return btn('edge',o.i,what+' · '+o.r.label+' '+(d>0&&labels.length===2?'+':'')+fmt(d)+unit,selected===o.i)
+     }).join(''):'';
+   const hints=extremes?`<div class="pvd-opts pvd-highlights">${extremes}</div>`:'';
+   return `<div class="pvd-top"><div class="pvd-opts">${control}</div><div class="pvd-opts">${radio}</div></div>
+    <div class="pvd-top"><b>${baseline?esc(dimensions[pin[0]].name)+' · '+esc(baseline.label):'总体'}　${esc(m.name)}</b>
+    <div class="pvd-opts">${totals.map((v,i)=>`<span>${esc(labels[i])} <b>${val(v,m)}</b></span>`).join('')}${change(totals,m)}${passive('clear','重置')}</div></div>
+    <div class="pvd-panes"><div>
+      ${hints}<div class="pvd-line pvd-heading"><b>${esc(dimensions[axis].name)}</b>${labels.map(s=>`<span>${esc(s)}</span>`).join('')}${labels.length===2?'<span>后者 − 前者</span>':''}</div>
+      ${rows.map((entry,i)=>`<button type="button" data-pvd-row="${i}" aria-pressed="${i===selected}" class="pvd-line"><b>${esc(entry.label)}</b>${entry.values[metric].map(z=>`<span>${val(z,m)}<small>${count(z)}</small>${z[0]===null?'':`<i style="width:${peak?Math.abs(z[0])*100/peak:0}%"></i>`}</span>`).join('')}${change(entry.values[metric],m)}</button>`).join('')}
+      <small>${report.mode==='paired'?'同一批对象配对比较':report.mode==='independent'?'分组独立统计，不能据此归因':'单组描述统计'} · 条长表示绝对值，差值由未舍入数计算。</small>
+    </div><div class="pvd-explain" aria-live="polite"><strong>${esc(focus.label)} · ${esc(m.name)}</strong>
+      <p>${esc(m.rule)}</p>${chosen.map((v,i)=>`<div><b>${esc(labels[i])}　${val(v,m)}</b><small>${detail(v,m)}</small></div>`).join('')}
+      ${change(chosen,m)}<p>${esc(report.evidence)}</p>
+      <div class="pvd-opts">${canPin?passive('pin','在这组内细分'):pin?passive('unpin','取消细分'):''}${passive('trace','回查指标对象')+passive('origin','回查分组字段')}</div>
+    </div></div>`;
+ }
+ function render(){
+   host.classList.add('pvd');
+   host.dataset.groups=labels.length;
+   host.innerHTML=`<div class="pvd-top"><div><b>${esc(report.status)} · ${esc(report.scope)}</b><small>${esc(report.grain)}</small></div>
+    <div class="pvd-opts">${btn('view',0,'数据关系',tab===0)}${btn('view',1,axes?'经营对照':'待核项',tab===1)}</div></div>${tab?comparison():relation()}`;
+ }
+ function follow(s){
+   scene=s;
+   active=objects.find(o=>o.scenes.includes(s))?.id||report.fact;
+   tab=axis=metric=selected=0;pin=null;render();
+ }
+ host.onclick=e=>{
+   const el=e.target.closest('button');
+   if(!el||!host.contains(el))return;
+   const attr=el.getAttributeNames().find(a=>a.startsWith('data-pvd-'));
+   if(!attr)return;
+   const key=attr.slice(9),raw=el.getAttribute(attr),i=Number(raw);
+   if(key==='view')tab=i;
+   if(key==='object')active=raw;
+   if(key==='axis'||key==='measure'){
+      if(!tab)pin=null;
+      if(key==='axis')axis=i;else metric=i;
+      if(axes){if(!tab||key==='axis')selected=0;tab=1}
+      else {active=(key==='axis'?dimensions:metrics)[i].object;tab=0}
+   }
+   if(key==='row'||key==='edge')selected=i;
+   if(key==='pin'){pin=[axis,selected];axis=(axis+1)%dimensions.length;selected=0}
+   if(key==='unpin'){pin=null;selected=0}
+   if(key==='clear'){pin=null;axis=metric=selected=0}
+   if(key==='trace'||key==='origin'){tab=0;active=key==='trace'?metrics[metric].object:dimensions[axis].object}
+   render();
+   const focus=host.querySelector(`[${attr}="${raw}"]`)||host.querySelector('[data-pvd-view][aria-pressed=true]');
+   focus?.focus({preventScroll:true});
+   if(host.clientWidth<780 && ['object','edge','row','trace','origin'].includes(key))host.querySelector('.pvd-explain')?.scrollIntoView({block:'nearest'});
+   else if(host.clientWidth<780 && ['view','axis','measure','pin'].includes(key))host.scrollIntoView({block:'nearest'});
+ };
+ follow(scene);
+ return {follow};
+}
+window.ProjectDimensions=Object.freeze({mount});
+})();
+
+;(()=>{
+          const host=document.getElementById('pv-dimensions');
+          const model=JSON.parse(document.getElementById('pv-dimensions-model').textContent);
+          const ui=ProjectDimensions.mount(host,model,window.ProjectLens?.current);
+          document.addEventListener('pv:change',e=>ui.follow(e.detail.scene));
+        })();</script>
+  <footer>虚构维修工单，仅用于演示。南区只有一张工单，不能据此推断长期表现。原方案中一张工单缺少首次到场时间，仍计入准时率分母，等待中位数只使用有效记录。</footer>
+</main>
+<script>
+  const button=document.getElementById('theme');
+  button.onclick=()=>{
+    const root=document.documentElement;
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    button.textContent=root.dataset.theme==='dark'?'浅色':'深色';
+  };
+</script>
+</body>
+</html>

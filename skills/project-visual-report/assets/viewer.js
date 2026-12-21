@@ -9,6 +9,7 @@ let index=0, scene=pages.find(p=>p.type==='map')?.initial||scenes[0].id;
 let explore=project.mode==='explore', why=false, role='', example=0, step=0, timer=0;
 const flag=(pressed)=>`aria-pressed="${!!pressed}"`;
 const matches=o=>(o.scenes||[o.scene]).includes(scene);
+const goals=s=>[s.goal,...(s.otherGoals||[])];
 const badge=o=>o.status?`<span class="badge" data-status="${esc(o.status)}">${esc(o.status)}</span>`:'';
 const refs=o=>o.refs?.length?`<button class="refs" data-refs="${esc(o.refs.join(','))}">查依据 ↗</button>`:'';
 const stamp=o=>`<div class="stamp">${badge(o)}${refs(o)}</div>`;
@@ -33,13 +34,13 @@ function drawTrail(){
   $('#view').textContent=explore?'按页讲解':'场景探索';
   $('#view').title=explore?'退出联动，恢复整页内容':'跟随选中的场景跨页查看';
   $('#trail').hidden=!explore;
-  $('#trail').innerHTML=explore?`<b>跟随场景</b>${seq(scenes,s=>`<button data-select="${s.id}" ${flag(s.id===scene)}>${esc(s.name)}</button>`)}<span class="space"></span><span class="goal">${esc(byId(scene).goal)}</span>${stamp(byId(scene))}`:'';
+  $('#trail').innerHTML=explore?`<b>跟随场景</b>${seq(scenes,s=>`<button data-select="${s.id}" ${flag(s.id===scene)}>${esc(s.name)}</button>`)}<span class="space"></span><span class="goal">${esc(goals(byId(scene)).join(" · "))}</span>${stamp(byId(scene))}`:'';
 }
 function drawer(){
   const s=byId(scene);
   return `<div class="tabs"><button data-tab="why" ${flag(why)}>业务痛点</button><button data-tab="scene" ${flag(!why)}>场景详情</button></div>
     <div class="inside"><h2>${esc(s.name)}</h2>${stamp(s)}
-    ${why?`<h4>卡在哪里</h4><p>${esc(s.pain)}</p><h4>想改变什么</h4><p>${esc(s.goal)}</p>`:
+    ${why?`<h4>卡在哪里</h4><p>${esc(s.pain)}</p><h4>想改变什么</h4><p>${esc(goals(s).join(" · "))}</p>`:
           `<h4>角色与触发</h4><p>${esc(s.actor)}</p><h4>如何处理</h4><p>${esc(s.action)}</p>`}
     <h4>边界与例外</h4><p>${esc(s.boundary)}</p>
     <h4>沿此场景查看</h4><div class="jumps">${jumpButtons()||refs(s)}</div></div>`;
@@ -48,7 +49,7 @@ const bands=[['goal','业务目标','想改变什么'],['name','业务场景','�
 function mapHTML(){
   const rows=seq(bands,([key,label,sub],level)=>{
     const chips=new Map();
-    for(const s of scenes)for(const text of [].concat(s[key])){
+    for(const s of scenes)for(const text of (key==="goal"?goals(s):[].concat(s[key]))){
       if(!chips.has(text))chips.set(text,[]);
       chips.get(text).push(s.id);
     }
@@ -81,23 +82,24 @@ function curves(){
       svg.append(path);
       continue;
     }
-    const n=Math.max(top.length,bottom.length);
-    for(let j=0;j<n;j++){
-      const a=top[Math.floor(j*top.length/n)],b=bottom[Math.floor(j*bottom.length/n)];
-      const x=a.x+a.width/2-area.x,y=a.bottom-area.y,u=b.x+b.width/2-area.x,v=b.top-area.y;
-      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-      const pivot=(Math.max(...top.map(t=>t.bottom))+Math.min(...bottom.map(t=>t.top)))/2-area.y;
-      const mid=top.concat(bottom).reduce((sum,r)=>sum+r.x+r.width/2-area.x,0)/(top.length+bottom.length);
-      path.setAttribute('d',top.length===1||bottom.length===1?`M${x} ${y} C${x} ${pivot} ${u} ${pivot} ${u} ${v}`:`M${x} ${y} C${x} ${pivot} ${mid} ${(y+pivot)/2} ${mid} ${pivot} C${mid} ${(v+pivot)/2} ${u} ${pivot} ${u} ${v}`);
-      path.style.stroke=['var(--gold)','var(--purple)','var(--teal)','var(--teal)','var(--green)'][i-1];
-      svg.append(path);
+    // Every chip is associated with this scene. Never infer pairwise dependencies.
+    const pivot=(Math.max(...top.map(t=>t.bottom))+Math.min(...bottom.map(t=>t.top)))/2-area.y;
+    const mid=top.concat(bottom).reduce((sum,r)=>sum+r.x+r.width/2-area.x,0)/(top.length+bottom.length);
+    for(const [items,above] of [[top,true],[bottom,false]]){
+      for(const box of items){
+        const x=box.x+box.width/2-area.x,y=(above?box.bottom:box.top)-area.y;
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',`M${x} ${y} C${x} ${pivot} ${mid} ${(y+pivot)/2} ${mid} ${pivot}`);
+        path.style.stroke=['var(--gold)','var(--purple)','var(--teal)','var(--teal)','var(--green)'][i-1];
+        svg.append(path);
+      }
     }
   }
 }
 function pickNode(el){
   const ids=el.dataset.ids.split(',');
   scene=ids[(ids.indexOf(scene)+1)%ids.length];
-  why=false;explore=true;
+  why=false;
   drawTrail();
   all('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ids.split(',').includes(scene)));
   $('aside').innerHTML=drawer();
@@ -106,17 +108,17 @@ function pickNode(el){
 }
 const blank=()=>`<div class="panel blank">${esc(byId(scene).name)}在本页没有对应材料。<button data-all>查看整页</button></div>`;
 function valueHTML(p){
-  const rows=p.rows.filter(r=>!explore||matches(r));
+  const rows=p.rows;
   if(!rows.length)return blank();
   const roles=[...new Set(rows.map(r=>r.role))];
   const cards=seq(roles,(r,i)=>`<button class="role panel c${[5,3,2,0][i%4]}" data-role="${i}" ${flag(role===r)}>
     <strong>${esc(r)} <span>↗</span></strong>${seq(rows.filter(o=>o.role===r),o=>`<div><b>${esc(o.feature)}</b><span>${esc(o.pain)}</span></div>`)}</button>`);
-  let table=seq(rows.filter(o=>!role||role===o.role),o=>`<div class="record"><div><small>${esc(o.role)} · ${esc(byId(o.scene).name)}</small><b>${esc(byId(o.scene).goal)}</b></div>
+  let table=seq(rows,o=>`<div class="record ${role?(role===o.role?"spot":""):explore&&matches(o)?"spot":""}"><div><small>${esc(o.role)} · ${esc(byId(o.scene).name)}</small><b>${esc(byId(o.scene).goal)}</b></div>
       <div>${esc(o.feature)}</div><div><em>${esc(o.metric)}</em><small>${esc(o.note)}</small></div>${stamp(o)}</div>`);
   return `<div class="value"><div class="cards roles">${cards}</div><div class="panel ledger"><div class="bar"><h3>目标与结果</h3><button data-reset>${explore?'显示全部场景':'显示全部角色'}</button></div><div class="record columns"><span>角色与业务目标</span><span>对应功能</span><span>结果与口径</span><span>证据状态</span></div>${table}</div></div>`;
 }
 function architectureHTML(p){
-  if(explore&&!p.layers.some(l=>l.items.some(matches)))return blank();
+
   return `<div class="layers">${seq(p.layers,(l,i)=>`<div class="layer c${[3,0,2,5,1,4][i%6]}"><div class="bandTitle"><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></div>
     <div class="modules">${seq(l.items,(m,j)=>`<button data-module="${i},${j}" class="module ${explore?(matches(m)?'lit':'dim'):''}"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></button>`)}</div></div>`)}</div>`;
 }
@@ -125,18 +127,19 @@ function moduleDetail(pair){
   popup(m.title,`<p>${esc(m.text)}</p>${stamp(m.refs?m:p)}<h4>关联场景</h4>${seq(m.scenes,id=>`<article><button data-open="${id}">${esc(byId(id).name)} ↗</button><p>${esc(byId(id).action)}</p></article>`)}`);
 }
 function dataHTML(p){
-  const lanes=p.lanes.filter(o=>!explore||matches(o));
+  if(p.model)return '<section id="pvdHost"></section>';
+  const lanes=p.lanes;
   if(!lanes.length)return blank();
   const sections=[['source','数据源与粒度'],['align','清洗与对齐'],['output','输出与更新'],['check','核验方式']];
-  return `<div class="cards lanes">${seq(lanes,o=>`<section class="panel lane"><h2>${esc(o.title)}</h2>
+  return `<div class="cards lanes">${seq(lanes,o=>`<section class="panel lane ${explore&&matches(o)?"spot":""}"><h2>${esc(o.title)}</h2>
     ${seq(sections,([key,label])=>`<div class="datum"><b>${label}</b><p>${esc(o[key])}</p></div>`)}${stamp(o)}</section>`)}</div>`;
 }
-function cases(){return current().cases.filter(c=>!explore||matches(c))}
+function cases(){return current().cases}
 function loopHTML(){
   const list=cases();
   if(!list.length)return blank();
   const c=list[example];
-  return `<div class="trace"><div class="bar cases">${seq(list,(o,i)=>`<button data-case="${i}" ${flag(example===i)}>${esc(o.title)}</button>`)}<span class="space"></span><button id="play" class="accent">▶ 逐步演示</button></div>
+  return `<div class="trace"><div class="bar cases">${seq(list,(o,i)=>`<button class="${explore&&matches(o)?'spot':''}" data-case="${i}" ${flag(example===i)}>${esc(o.title)}</button>`)}<span class="space"></span><button id="play" class="accent">▶ 逐步演示</button></div>
    <div class="cards steps">${seq(c.steps,(s,i)=>`<button class="step c${[3,5,0,2,4][i%5]}" data-step="${i}" ${flag(i===step)}><small>STEP ${num(i+1)}${explore&&s.scenes&&matches(s)?' · 当前场景':''}</small><strong>${esc(s.title)}</strong><span>${esc(s.who)}</span><b>${esc(s.state)}</b></button>`)}</div>
    <section class="panel traceDetail"><div class="bar"><h2 id="traceTitle"></h2>${stamp(c)}</div><p id="explain" aria-live="polite"></p><div id="change"></div></section></div>`;
 }
@@ -160,9 +163,9 @@ function play(){
   highlight();
 }
 function storyHTML(p){
-  const cards=p.cards.filter(c=>!explore||!c.scenes||matches(c));
+  const cards=p.cards;
   if(!cards.length)return blank();
-  return `<div class="cards stories">${seq(cards,(o,i)=>`<section class="panel story c${i%6}"><em>${num(i+1)}</em><h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>${stamp(o)}</section>`)}</div>`;
+  return `<div class="cards stories">${seq(cards,(o,i)=>`<section class="panel story c${i%6} ${explore&&matches(o)?'spot':''}"><em>${num(i+1)}</em><h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>${stamp(o)}</section>`)}</div>`;
 }
 const renderers={map:mapHTML,value:valueHTML,architecture:architectureHTML,data:dataHTML,loop:loopHTML,story:storyHTML};
 const resize=new ResizeObserver(curves);
@@ -175,6 +178,7 @@ function render(reset=true){
     <div class="meta"><b>${esc(project.scope)}</b>${p.seconds&&!explore?`<span>约 ${p.seconds} 秒</span>`:''}${badge(p)}${refs(p)}</div></div>
     ${renderers[p.type](p)}${p.conclusion?`<p class="conclusion">${esc(p.conclusion)}</p>`:''}`;
   if($('.map')){resize.observe($('.map'));requestAnimationFrame(curves)}
+  if(p.type==='data'&&p.model)ProjectDimensions.mount($('#pvdHost'),p.model,explore?scene:null);
   if(p.type==='loop')highlight();
   $('#prev').disabled=index===0;
   $('#next').disabled=index===n-1;
@@ -186,8 +190,7 @@ function go(i,linked=explore){
   if(i<0||i>=pages.length)return;
   stop(); index=i;explore=linked;step=0;role='';why=false;example=0;
   if(explore&&current().type==='loop'){
-    const first=cases()[0]?.steps.findIndex(s=>s.scenes&&matches(s));
-    step=first>0?first:0;
+    example=Math.max(0,cases().findIndex(matches));
   }
   render();
 }
@@ -230,7 +233,7 @@ document.addEventListener('click',e=>{
   if('tab'in d){why=d.tab==='why';$('aside').innerHTML=drawer();$('aside [aria-pressed=true]').focus({preventScroll:true});return}
   if('all'in d||'reset'in d)return go(index,false);
   if('role'in d){
-    const r=[...new Set(current().rows.filter(o=>!explore||matches(o)).map(o=>o.role))][+d.role];
+    const r=[...new Set(current().rows.map(o=>o.role))][+d.role];
     role=role===r?'':r;render(false);
     $('[data-role="'+d.role+'"]').focus({preventScroll:true});
     if(innerWidth<=640)$('.ledger').scrollIntoView({block:'nearest'});return;

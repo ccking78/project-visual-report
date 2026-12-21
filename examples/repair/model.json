@@ -1,0 +1,131 @@
+{
+  "scope": "维修演练 · 同一批工单",
+  "status": "虚构示例",
+  "evidence": "教学用首到记录，按原工单复核",
+  "grain": "每张工单每组只计一次",
+  "fact": "ticket",
+  "mode": "paired",
+  "cross": true,
+  "objects": [
+    {
+      "id": "ticket",
+      "name": "报修工单",
+      "grain": "一张工单",
+      "key": "区域＋工单号",
+      "source": "报修登记",
+      "update": "创建时"
+    },
+    {
+      "id": "visit",
+      "name": "到场记录",
+      "grain": "一次到场",
+      "key": "工单号＋事件号",
+      "source": "工程师签到",
+      "update": "每次到场"
+    }
+  ],
+  "links": [
+    {
+      "from": "ticket",
+      "to": "visit",
+      "on": "区域＋工单号",
+      "cardinality": "1:N",
+      "rule": "按工单取首次有效到场，返工不重复计数"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "region",
+      "name": "区域",
+      "object": "ticket"
+    },
+    {
+      "id": "channel",
+      "name": "渠道",
+      "object": "ticket"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "rate",
+      "name": "准时率",
+      "object": "visit",
+      "op": "ratio",
+      "num": "ok",
+      "den": "n",
+      "unit": "%",
+      "better": "up",
+      "rule": "首次准时到场工单数除以全部受理工单数"
+    },
+    {
+      "id": "delay",
+      "name": "等待中位数",
+      "object": "visit",
+      "op": "median",
+      "value": "minutes",
+      "unit": "分钟",
+      "better": "down",
+      "rule": "按每单首次有效到场计算，无回执单列"
+    }
+  ],
+  "samples": [
+    {
+      "name": "原方案",
+      "rows": [
+        {
+          "id": "a",
+          "region": "北区",
+          "channel": "自助",
+          "ok": 0,
+          "n": 1,
+          "minutes": 65
+        },
+        {
+          "id": "b",
+          "region": "南区",
+          "channel": "电话",
+          "ok": 1,
+          "n": 1,
+          "minutes": 25
+        },
+        {
+          "id": "c",
+          "region": "北区",
+          "channel": "电话",
+          "ok": 0,
+          "n": 1,
+          "minutes": null
+        }
+      ]
+    },
+    {
+      "name": "新方案",
+      "rows": [
+        {
+          "id": "a",
+          "region": "北区",
+          "channel": "自助",
+          "ok": 1,
+          "n": 1,
+          "minutes": 30
+        },
+        {
+          "id": "b",
+          "region": "南区",
+          "channel": "电话",
+          "ok": 0,
+          "n": 1,
+          "minutes": 70
+        },
+        {
+          "id": "c",
+          "region": "北区",
+          "channel": "电话",
+          "ok": 1,
+          "n": 1,
+          "minutes": 42
+        }
+      ]
+    }
+  ]
+}

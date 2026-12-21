@@ -52,7 +52,8 @@ def audit(tab,path,shots):
             }""")
             check(not issues,f'{w}×{h} 第 {i+1} 页 {issues}')
             if p['type']=='map':
-                check(loc('.links path').count()>=5,'蓝图缺少连线')
+                loc('.links path').nth(4).wait_for(state='attached',timeout=3200)
+                check(loc('.links path').count()>=5,f'{w} 蓝图缺少连线')
             if shots and w in (1440,820,390):
                 tab.screenshot(path=str(shots/f'{w}-{i+1:02}.png'))
     tab.set_viewport_size({'width':1440,'height':900})
@@ -105,6 +106,7 @@ def audit(tab,path,shots):
             click('[data-tab=why]')
             check('卡在哪里' in loc('aside').inner_text(),'痛点切换')
             click('[data-tab=scene]')
+            if not loc('#trail').is_visible():click('#view')
             for s in d['scenes']:
                 sid=s['id']
                 click(f'[data-select="{sid}"]')
@@ -117,18 +119,32 @@ def audit(tab,path,shots):
                     pager(j)
                     check(loc('#trail [aria-pressed=true]').get_attribute('data-select')==sid,'跨页丢失选择')
                     if kind=='value':
-                        check(loc('.record:not(.columns)').count()==sum(r['scene']==sid for r in target['rows']),'价值行未联动')
+                        check(loc('.record:not(.columns)').count()==len(target['rows']) and loc('.record.spot').count()==sum(sid in r.get('scenes',[r['scene']]) for r in target['rows']),'价值行未联动')
                     if kind=='architecture':
                         check(loc('.lit').count()==sum(sid in m['scenes'] for l in target['layers'] for m in l['items']),'架构未联动')
-                    if kind=='data':
-                        check(loc('.lane').count()==sum(sid in a['scenes'] for a in target['lanes']),'数据域未联动')
+                    if kind=='data' and 'model' in target:
+                        check(loc('[data-pvd-object]').count()>0,'数据对象不可见')
+                        for item in target['model']['objects']:
+                            marker='true' if sid in item.get('scenes',[]) else 'false'
+                            check(loc('[data-pvd-object="'+item['id']+'"][data-linked="'+marker+'"]').count()>=1,'对象场景未联动')
+                        click('[data-pvd-view="1"]')
+                        if target['model'].get('samples') or target['model'].get('axes'):
+                            for k in range(len(target['model']['dimensions'])):
+                                click(f'[data-pvd-axis="{k}"]')
+                                check(loc('[data-pvd-row]').count()>0,'维度未分组')
+                            click('[data-pvd-trace]')
+                            check(loc('[data-pvd-object][aria-pressed=true]').count()>0,'未回查指标')
+                        else:
+                            check('待核' in loc('.pvd').inner_text(),'缺少数据缺口')
+                    if kind=='data' and 'model' not in target:
+                        check(loc('.lane').count()==len(target['lanes']) and loc('.lane.spot').count()==sum(sid in a['scenes'] for a in target['lanes']),'数据域未联动')
                     if kind=='loop':
-                        check(loc('[data-case]').count()==sum(sid in c['scenes'] for c in target['cases']),'闭环未联动')
+                        check(loc('[data-case]').count()==len(target['cases']) and loc('[data-case].spot').count()==sum(sid in c['scenes'] for c in target['cases']),'闭环未联动')
                     hit(i)
         if p['type']=='value':
             for k,r in enumerate(dict.fromkeys(a['role'] for a in p['rows'])):
                 click(f'[data-role="{k}"]')
-                check(loc('.record:not(.columns)').count()==sum(a['role']==r for a in p['rows']),'角色筛选')
+                check(loc('.record:not(.columns)').count()==len(p['rows']) and loc('.record.spot').count()==sum(a['role']==r for a in p['rows']),'角色筛选')
                 click('[data-reset]')
         if p['type']=='architecture':
             click('[data-module]')
@@ -164,7 +180,7 @@ def audit(tab,path,shots):
             continue
         hit(i)
         click('.band.c1 .node')
-        check(loc('#trail').is_visible() and loc('aside').is_visible(),'手机场景未展开')
+        check(loc('aside').is_visible() and loc('.band.c1 button[aria-pressed=true]').count()>=1,'手机场景未展开')
         if loc('aside [data-jump]').count():
             click('aside [data-jump]')
             check(loc('#trail').is_visible(),'手机跨页丢失场景')

@@ -29,6 +29,11 @@ def distinct(keys, scope):
     demand(len(keys)==len(set(keys)),f'{scope} ID 重复')
     return set(keys)
 
+def prepare_dimensions(model, scenes):
+    from runpy import run_path
+    compile_model=run_path(str(Path(__file__).with_name('dimensions.py')))['prepare']
+    return compile_model(model,scenes)
+
 def validate(d):
     fields(d,'name label scope mode','项目')
     demand(d['mode'] in ('report','explore'),'mode 仅支持 report / explore')
@@ -56,9 +61,13 @@ def validate(d):
     for i,s in enumerate(scenes):
         at=f'scenes[{i}]'
         checkobj(s,at,'name goal actor pain action boundary',fact=True)
+        extra=s.get('otherGoals',[])
+        demand(isinstance(extra,list) and all(isinstance(t,str) and t.strip() for t in extra),f'{at}.otherGoals 需要文本列表')
+        demand(len(set([s['goal'],*extra]))==1+len(extra),f'{at} 目标重复')
         for k in ('rules','data','systems','guards'):
             demand(all(isinstance(t,str) and t.strip() for t in many(s,k,at)),f'{at}.{k} 需要非空文本列表')
     pages=many(d,'pages','项目')
+    compiled={}
     for i,p in enumerate(pages):
         loc=f'pages[{i}]'
         checkobj(p,loc,'label type title focus caption tip')
@@ -68,6 +77,10 @@ def validate(d):
             demand(type(p['seconds']) is int and p['seconds']>0, f'{loc}.seconds 必须是正整数')
         if 'initial' in p:
             demand(p['initial'] in ids, f'{loc}.initial 场景缺失')
+        if typ=='data' and 'model' in p:
+            demand('lanes' not in p,'数据页 model 与 lanes 二选一')
+            compiled[i]=prepare_dimensions(p['model'],ids)
+            continue
         if typ=='map':
             continue
         key,required={'story':('cards','title text'),'architecture':('layers','name sub'),
@@ -86,14 +99,19 @@ def validate(d):
                 for k,m in enumerate(many(v,'steps',path,2)):
                     checkobj(m,f'{path}.steps[{k}]','title who text state','scenes' in m)
     demand(not known-used,'存在未引用的依据，请删去或绑定到对应内容 '+', '.join(sorted(known-used)))
-    demand(not PRIVATE.search(json.dumps(d,ensure_ascii=False)),'疑似个人路径或凭据，先脱敏再构建')
+    clean=dict(d,pages=[dict(page, model=compiled[i]) if i in compiled else page for i,page in enumerate(pages)])
+    demand(not PRIVATE.search(json.dumps(clean,ensure_ascii=False)),'疑似个人路径或凭据，先脱敏再构建')
+    return clean
 
 def build(d):
-    validate(d)
+    d=validate(d)
     raw=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('&',r'\u0026').replace('<',r'\u003c').replace('>',r'\u003e')
     def read(name):
         return (ASSETS/name).read_text(encoding='utf-8-sig')
     values={'TITLE':html.escape(d['name']+' · '+d['label']),'CSS':read('theme.css'),'JS':read('viewer.js'),'JSON':raw}
+    if any(p['type']=='data' and 'model' in p for p in d['pages']):
+        values['CSS']+='\n'+read('dimensions.css')
+        values['JS']=read('dimensions.js')+'\n'+values['JS']
     return re.sub(r'@@(TITLE|CSS|JS|JSON)@@',lambda match:values[match[1]],read('shell.html'))
 
 def notes(d):

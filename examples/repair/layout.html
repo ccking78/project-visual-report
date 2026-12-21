@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>维修响应 · 数据关系与经营对照</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1619;--ink:#eaf3f5;--panel:#142429;--line:#29454d;--sub:#abc0c5;--teal:#78cfd3;--gold:#f2b355;--green:#6fd19b;--red:#ff927f}
+    :root[data-theme=light]{color-scheme:light;--bg:#eef3f4;--ink:#112f37;--panel:white;--line:#c4d9dc;--sub:#46636c;--teal:#006b7c;--gold:#935000;--green:#14724e;--red:#ab3620}
+    *{box-sizing:border-box}
+    body{background:var(--bg);color:var(--ink);margin:0;font:clamp(15px,1.12vw,18px)/1.55 system-ui,"Microsoft YaHei",sans-serif}
+    main{width:min(94%,1220px);margin:auto;padding:1.2em 0 3em}
+    header{display:flex;align-items:center;gap:.65em;border-bottom:1px solid var(--line);padding-bottom:.9em}
+    header small,footer{color:var(--sub)}
+    svg{color:var(--teal)}
+    header button{cursor:pointer;font:inherit;font-size:.9em;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.6em;margin-left:auto;padding:.44em 1em}
+    button:focus-visible{outline:2px solid var(--gold)}
+    h1{font-size:clamp(25px,2.6vw,42px);margin:.76em 0 .2em;line-height:1.25}
+    h1 span{color:var(--teal)}
+    p{margin:.4em 0 1.6em;color:var(--sub)} p b{color:var(--gold)}
+    footer{margin-top:1.5em;border-top:1px solid var(--line);padding:1em 0;font-size:.88em}
+    .pvd .pvd-edge{padding:1.3em 0}
+    .pvd .pvd-edge button{font-weight:700}
+    @media(max-width:550px){header small{display:none}h1 span{display:block}h1{font-size:23px}p{font-size:.94em}main{width:93%}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 26h22M6 21v-6M15 21V5M24 21V10" stroke-linecap="round"/></svg>
+    <b>维修响应复盘</b><small>Project Visual Report · 2.1</small>
+    <button id="theme" type="button">浅色</button>
+  </header>
+  <h1>总体准时率提高了，<span>哪个区域却变慢了？</span></h1>
+  <p>先点「到场记录」看返工如何计数，再选「区域」对比两套方案。三张工单中，准时到场的从 <b>1 张增加到 2 张</b>。</p>
+  <!--pv:dimensions-->
+  <footer>虚构维修工单，仅用于演示。南区只有一张工单，不能据此推断长期表现。原方案中一张工单缺少首次到场时间，仍计入准时率分母，等待中位数只使用有效记录。</footer>
+</main>
+<script>
+  const button=document.getElementById('theme');
+  button.onclick=()=>{
+    const root=document.documentElement;
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    button.textContent=root.dataset.theme==='dark'?'浅色':'深色';
+  };
+</script>
+</body>
+</html>

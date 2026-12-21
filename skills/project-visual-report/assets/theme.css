@@ -210,3 +210,6 @@ article p,dialog .stamp{margin-top:.65rem}
   .bandTitle{width:fit-content}
   .modules .module:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+.spot{box-shadow:inset 4px 0 var(--gold);background-color:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.module.dim{opacity:.86}

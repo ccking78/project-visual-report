@@ -1,63 +1,79 @@
 # 项目可视化与交互汇报
 
-**Project Visual Report** 是一个 Codex Skill，也可以作为独立的 Python 工具使用。先拆解项目里的业务动作和数据，再把它们做成一份能点、能讲、能离线打开的 HTML。
+**Project Visual Report** 是一个 Codex Skill。它从一笔业务出发，梳理角色、规则、实现和数据，再做成可以离线打开的单文件 HTML。现场可以按页讲，读者也能从全景图点进任一场景，沿着功能、架构和业务闭环追到依据。
 
-[下载示例 HTML](https://github.com/ccking78/project-visual-report/raw/refs/heads/main/examples/campus-lighting.html) · [获取 Skill](https://github.com/ccking78/project-visual-report/releases/latest) · [项目拆解方法](skills/project-visual-report/references/method.md) · [数据格式与测试](skills/project-visual-report/references/build.md)
+[下载 v2.1.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/project-visual-report.zip) · [下载维修数据示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [下载五页完整示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
 
-![虚构的校园路灯报修项目。选中夜间复核，连线展示它的目标、规则、数据、系统和权限。](docs/blueprint.png)
+## 先试一组数据
 
-## 先试一盏灯
+**总体准时率从 33.33% 提高到 66.67%，哪个区域却变慢了？**
 
-维修员白天换完灯泡，工单就能关闭吗？
+用浏览器打开 [维修响应复盘](examples/repair-dimensions.html)，沿着下面这条线索查一遍。
 
-下载示例，用浏览器打开，点 **夜间复核 → 业务闭环 → 未复亮，退回**。逐步演示这张工单，看看谁能提交完工、谁能确认复亮，以及失败时工单退给谁。点 **查依据** 可以看每个结果的统计范围。
+1. 点 **到场记录**，看一张工单对应多次到场时，怎样确定首次有效到场。
+2. 点 **区域**，选中 **南区**。总体多了一张准时工单，南区唯一一张工单却由准时变成迟到。切到 **等待中位数**，可见南区从 25 分钟变成 70 分钟。
+3. 选 **北区 → 在这组内细分 → 电话**。原方案有一次到场时间缺失。点 **回查指标对象**，核对缺失值的处理，再返回经营对照。
 
-示例来自虚构的校园照明项目。30 次上报、12 张工单和 8 盏抽查路灯是三个不同的统计口径。所有数字都用于教学。
+![维修响应复盘。对照同一批工单，北区准时率上升，南区准时率下降。](docs/dimensions.png)
 
-## 一份文件，两种读法
+这三张工单是虚构的教学数据。小样本用来展示怎样发现例外，不能据此推断长期表现。详见 [数据关系与经营对照](skills/project-visual-report/references/dimensions.md)。
 
-| 用法 | 适合的场合 | 如何操作 |
-| --- | --- | --- |
-| 按页讲解 | 结项答辩、方案评审、客户演示 | 按受众和时长选页，依次讲清问题、方案、依据和结果 |
-| 场景探索 | 梳理项目、技术交接、查找实现缺口 | 从全景图选一个场景，跨页追到功能、架构模块、数据来源、状态变化和依据 |
+## 再看一个完整项目
 
-点击角色筛选结果，点击架构模块回查业务场景。闭环案例支持点选、暂停、重播。可切换深浅主题，电脑用方向键翻页，手机和平板可横滑。页面自动重排，所有样式、脚本和数据都在 HTML 内。
+维修员白天换完灯泡，工单就能关闭吗？打开 [校园照明报修](examples/campus-lighting.html)，点 **夜间复核 → 业务闭环 → 未复亮，退回**。逐步演示工单，看看谁能提交完工、谁能确认复亮，以及失败时工单退给谁。
 
-[平板预览](docs/tablet.png) · [手机预览](docs/mobile.png) · [闭环演示预览](docs/loop.png)
+![校园照明报修全景图。选中夜间复核，连线展示目标、规则、数据、系统和权限。](docs/blueprint.png)
+
+点击角色查看相关结果，点击架构模块回查业务场景。闭环演示可暂停、重播。电脑用方向键翻页，手机和平板可横滑。示例支持深浅主题。这里的 30 次上报、12 张工单和 8 盏抽查路灯来自虚构项目，点 **查依据** 可核对各自的统计范围。
+
+[平板预览](docs/tablet.png) · [手机预览](docs/mobile.png) · [闭环预览](docs/loop.png)
 
 ## 在 Codex 中使用
 
-下载 [项目压缩包](https://github.com/ccking78/project-visual-report/archive/refs/heads/main.zip) 并解压。把其中的 `skills/project-visual-report` 整个目录放入自己的技能目录，例如 `$CODEX_HOME/skills/`。确认安装后路径为 `$CODEX_HOME/skills/project-visual-report/SKILL.md`。重新打开 Codex 后，在项目中试试下面两种请求。
+解压 [Skill 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/project-visual-report.zip)，将其中的 `project-visual-report` 整个目录放入技能目录，例如 `$CODEX_HOME/skills/`。确认文件路径为 `$CODEX_HOME/skills/project-visual-report/SKILL.md`。重新打开 Codex 后，在项目中试试下面两种请求。
 
-> 用 $project-visual-report 读这份项目的文档和代码，先拆业务，再画架构。给我一份能从场景追到功能、数据和依据的交互全景图。关键材料缺失时先问我。
+**项目探索**
 
-> 用 $project-visual-report 为评审做一份五分钟演示。讲清用户痛点、业务闭环和验证结果，区分已实现、已验证、模拟验证、设计中与待核。另附逐页口播稿和点击提示。
+> 用 $project-visual-report 读项目文档和代码，先拆业务再画架构。让我从一个场景追到目标、功能、实现、数据和闭环。先讲清对象怎么关联，再让我按区域、时间或渠道对比指标，能点回计算依据。关键材料缺失时先问我。
 
-## 直接用 Python 构建
+**评审演示**
 
-在仓库根目录运行。构建只使用 Python 标准库，生成的 HTML 可以直接在浏览器中打开。
+> 用 $project-visual-report 为评审做一份五分钟演示。参考我认可的上版 HTML，先核对历史结论和最新证据，再决定页数和布局。区分已实现、已验证、模拟验证、设计中与待核。交付单文件 HTML，实测交互，另附口播稿和点击提示。
+
+[业务拆解](skills/project-visual-report/references/method.md) · [学习参考作品](skills/project-visual-report/references/presentation.md) · [制作与验收](skills/project-visual-report/references/production.md)
+
+## 从源码复现示例
+
+以下命令在仓库根目录运行。构建只用 Python 标准库，默认不会覆盖已有输出。
+
+**自定义页面。** 在自己的 HTML 中用 `<!--pv:dimensions-->` 标记数据视图位置。示例的 [版面](examples/repair/layout.html)、[数据模型](examples/repair/model.json) 和 [验收步骤](examples/repair/plan.json) 可以分别替换。
 
 ```sh
-python -B -X utf8 skills/project-visual-report/scripts/build.py skills/project-visual-report/assets/example.json report.html
+python -B -X utf8 skills/project-visual-report/scripts/compose.py examples/repair/layout.html repair.html --dimensions examples/repair/model.json
 ```
 
-复制 [示例 JSON](skills/project-visual-report/assets/example.json) 并替换为自己的公开内容。用稳定的场景 ID 连接各页。按需组合全景、价值、架构、数据、闭环和补充章节。每页填写 `speech` 和 `cue` 后，可在构建时追加 `--notes talk.md` 导出讲稿。默认不会覆盖已有输出。
+**兼容旧版 JSON。** 用 [校园示例数据](skills/project-visual-report/assets/example.json) 复现五页汇报。也可按 [兼容构建说明](skills/project-visual-report/references/build.md) 使用 `data.model`，或追加 `--notes talk.md` 导出口播与操作提示。
 
-## 可选的浏览器测试
+```sh
+python -B -X utf8 skills/project-visual-report/scripts/build.py skills/project-visual-report/assets/example.json campus.html
+```
 
-在独立 Python 环境中安装 Playwright 与 Chromium，然后检查自己生成的 HTML。
+### 检查交互
+
+在独立 Python 环境中安装 Playwright 和 Chromium，运行以下命令。自定义页面使用对应的检查计划，每次检查请指定新的截图目录。
 
 ```sh
 python -m pip install playwright
 python -m playwright install chromium
-python -B -X utf8 skills/project-visual-report/scripts/audit.py report.html --shots qa
+python -B -X utf8 skills/project-visual-report/scripts/check_report.py repair.html examples/repair/plan.json qa-repair
+python -B -X utf8 skills/project-visual-report/scripts/audit.py campus.html --shots qa-campus
 ```
 
-有本机 Chrome 时可用 `--browser` 指定浏览器路径。检查脚本覆盖 7 种视口以及节点联动、角色筛选、依据弹窗、播放、键盘和触屏操作。发布前还应查看各端截图并核对实际数据。浏览器视口模拟不能代替真机验收。
+可用 `--browser` 指定本机 Chrome 路径。两个示例均覆盖七种浏览器视口。发布自己的作品前，还要查看各端截图、核对实际数据，并按需要在真机上验证。
 
-## 数据与发布边界
+## 对外分享前
 
-构建器会检查引用关系、重复编号、缺少依据的成果声明和部分敏感字符串。事实是否正确仍需对照项目材料。**除单独导出的口播与操作字段外，请将输入 JSON 全部视为对读者公开。** 不要在其中存入密钥、个人数据、内部路径或未脱敏日志。
+只使用获准公开的内容。把 HTML 中的标签、分组、来源摘要、脚本和内嵌数据都视为读者可见。先处理小样本和交叉分组可能泄露的信息，原始记录、密钥、内部路径和未脱敏日志留在私有工作区。发布前同时检查源文件与生成文件。
 
 ## License
 

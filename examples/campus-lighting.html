@@ -217,6 +217,9 @@ article p,dialog .stamp{margin-top:.65rem}
   .bandTitle{width:fit-content}
   .modules .module:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+.spot{box-shadow:inset 4px 0 var(--gold);background-color:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.module.dim{opacity:.86}
 </style>
 </head>
 <body>
@@ -232,7 +235,7 @@ article p,dialog .stamp{margin-top:.65rem}
 </div>
 <dialog aria-labelledby="dialogTitle"><div class="dlghead"><strong id="dialogTitle"></strong><button id="close">关闭 ×</button></div><div id="detail"></div></dialog>
 <noscript>请在允许本地 JavaScript 的浏览器中打开这个文件。</noscript>
-<script type="application/json" id="project">{"name":"循光","label":"校园照明报修","scope":"虚构案例 · 模拟数据","mode":"report","sources":{"intake":"教学样本 A · 30 次同杆重复上报。逐次建单产生 30 张工单，按灯杆和未结状态合并后保留 12 张。原始上报仍有 30 条。","route":"教学样本 B · 12 张工单中，10 张命中唯一责任班组，2 张位于交界处。统计截至派单时，未计算维修时长。","night":"教学样本 C · 当晚抽取已报修的 8 盏灯，7 盏复亮，1 盏仍不亮。该样本仅用于说明验收流程。","design":"教学设计稿 · 值班台、灯杆台账与工单服务的职责划分。示例未连接任何校园系统。"},"scenes":[{"id":"scan","name":"扫码报修","goal":"减少重复派工","actor":"报修人 · 扫灯杆码","pain":"同一盏灯接连被报修，值班员容易把一次故障派给好几个人。","action":"读取灯杆编号，找到未关闭的同杆工单，把这次上报追加到原单。","boundary":"灯杆号缺失时请值班员核对位置，保留每一次上报。","status":"模拟验证","refs":["intake"],"rules":["同杆未结单","人工核址"],"data":["灯杆编号","工单状态"],"systems":["报修入口","工单服务"],"guards":["保留原始记录"]},{"id":"route","name":"分区派修","goal":"交界处有人接单","actor":"值班员 · 新工单入列","pain":"两片校区的交界路段没有唯一负责人，工单在班组间来回转。","action":"用灯杆位置匹配责任区。仅在只命中一个班组时自动派发，其余交值班员确认。","boundary":"未收到接单回执时保留待接状态，禁止重复派发。","status":"模拟验证","refs":["route"],"rules":["责任区匹配","人工选组"],"data":["灯杆编号","责任区","工单状态"],"systems":["值班台","工单服务"],"guards":["权限校验","回执防重"]},{"id":"light","name":"夜间复核","goal":"确认路灯真的亮了","actor":"巡检员 · 天黑后复查","pain":"师傅白天填了完工，到了晚上，这盏灯可能依然不亮。","action":"完工后先进入待复核。巡检员夜间确认复亮才关单，仍不亮时退回原班组。","boundary":"没有夜间回执就保持待复核。巡检员不能替维修班组填写完工。","status":"模拟验证","refs":["night"],"rules":["夜间验收","退回原班组"],"data":["工单状态","复亮回执"],"systems":["巡检端","工单服务"],"guards":["权限校验","保留原始记录"]}],"pages":[{"type":"map","label":"全景蓝图","title":"一盏灯报修后，","focus":"谁来确认它亮了？","caption":"点选业务节点，沿连线查看目标、规则和系统。","tip":"先点夜间复核。维修完工和路灯复亮，分别由谁确认？","seconds":45,"initial":"light"},{"type":"value","label":"功能与价值","title":"三个角色，","focus":"分别解决三个问题","caption":"选择角色，核对指标的样本和含义。","tip":"30 是上报次数，12 是工单数，8 是抽查灯数。三个数不能连成转化率。","seconds":55,"rows":[{"scene":"scan","role":"报修人","feature":"同杆上报合并","pain":"反复报修造成重复派工","metric":"30 次上报 → 12 张工单","note":"同批上报，少建 18 张重复单","refs":["intake"],"status":"模拟验证"},{"scene":"route","role":"值班员","feature":"明确归属后派发","pain":"交界路段无人接单","metric":"10 张自动派发，2 张转人工","note":"12 张工单均有处理去向","refs":["route"],"status":"模拟验证"},{"scene":"light","role":"巡检员","feature":"夜查复亮再关单","pain":"白天完工，晚上依然不亮","metric":"抽查 8 盏，7 盏复亮","note":"另 1 盏退回，未计入关单","refs":["night"],"status":"模拟验证"}]},{"type":"architecture","label":"技术架构","title":"谁可以改状态，","focus":"谁负责留下凭据？","caption":"按职责横向阅读，选择模块查看它服务的场景。","tip":"点工单服务。三个入口共享状态约束，避免在各个界面重复实现。","seconds":40,"refs":["design"],"status":"设计中","layers":[{"name":"操作入口","sub":"谁提出动作","items":[{"title":"扫码页","text":"提交灯杆编号和故障","scenes":["scan"]},{"title":"值班台","text":"复核交界处的班组","scenes":["route"]},{"title":"巡检端","text":"提交夜间复亮回执","scenes":["light"]}]},{"name":"业务判断","sub":"什么条件放行","items":[{"title":"重复识别","text":"同杆且存在未结工单","scenes":["scan"]},{"title":"归属匹配","text":"只在唯一命中时派单","scenes":["route"]},{"title":"验收规则","text":"回执确认后才能关单","scenes":["light"]}]},{"name":"状态写入","sub":"谁拥有写权限","items":[{"title":"工单服务","text":"核验角色和当前状态，再写入下一状态","scenes":["scan","route","light"]},{"title":"回执处理","text":"相同回执只处理一次","scenes":["route","light"]}]},{"name":"记录与核验","sub":"哪些事实可追溯","items":[{"title":"灯杆台账","text":"灯杆编号、位置和责任区","scenes":["scan","route"]},{"title":"事件记录","text":"工单号、操作人、前后状态和时间","scenes":["scan","route","light"]}]}],"conclusion":"取舍 · 交界处多一次人工确认，避免把同一张单同时发给两个班组。"},{"type":"data","label":"数据与验证","title":"上报、工单和路灯，","focus":"分别怎么数？","caption":"沿每列往下读，查看数据从哪里来、如何加工、怎样复核。","tip":"先说清每一行代表什么。复亮率只能用已抽查的灯作分母。","seconds":45,"lanes":[{"title":"故障上报","scenes":["scan"],"source":"扫码记录 · 每次提交一行","align":"按灯杆号关联未结工单，保留上报编号","output":"上报与工单对照表 · 提交时更新","check":"30 条上报全部可查，关联到 12 张单","refs":["intake"],"status":"模拟验证"},{"title":"派修归属","scenes":["route"],"source":"值班台 · 每张工单一行","align":"灯杆位置匹配责任区，交界处标记待审","output":"派工清单 · 接单回执到达时更新","check":"10 张自动派发与 2 张人工处理之和为 12","refs":["route"],"status":"模拟验证"},{"title":"亮灯验收","scenes":["light"],"source":"夜巡记录 · 每盏灯每晚一行","align":"按灯杆号和巡查夜去重，区分未查和未亮","output":"夜查结果 · 巡检提交后更新","check":"抽查 8 盏中 7 盏复亮，剩余 1 盏退回","refs":["night"],"status":"模拟验证"}]},{"type":"loop","label":"业务闭环","title":"跟一张工单，","focus":"走到夜间验收","caption":"切换两种结果，逐步查看责任人和工单状态。","tip":"切换到未复亮。即使维修班组已经报完工，系统也要等巡检回执。","seconds":55,"cases":[{"title":"确认复亮","scenes":["scan","route","light"],"status":"虚构示例","refs":["night","design"],"steps":[{"title":"报修","who":"路过的师生","text":"扫码上报东门路灯故障。系统登记灯杆号，检查是否有未结工单。","state":"待派工","scenes":["scan"]},{"title":"判断归属","who":"工单服务","text":"灯杆位于责任区交界处，同时匹配到两个班组。暂停自动派单。","state":"待确认","scenes":["route"]},{"title":"人工确认","who":"值班员","text":"核对现场位置后选定东区班组，等待该组接单回执。","state":"待接单","scenes":["route"]},{"title":"写回完工","who":"东区维修员","text":"接单并更换灯具，提交完工记录，保留工单等待夜查。","state":"待复核","scenes":["light"]},{"title":"验收归档","who":"夜巡员","text":"夜查确认复亮。记录巡检人和时间，关闭工单。","state":"已关闭","scenes":["light"]}]},{"title":"未复亮，退回","scenes":["scan","route","light"],"status":"虚构示例","refs":["night","design"],"steps":[{"title":"报修","who":"路过的师生","text":"扫码上报东门路灯故障。系统登记灯杆号，检查是否有未结工单。","state":"待派工","scenes":["scan"]},{"title":"判断归属","who":"工单服务","text":"灯杆位于责任区交界处，同时匹配到两个班组。暂停自动派单。","state":"待确认","scenes":["route"]},{"title":"人工确认","who":"值班员","text":"核对现场位置后选定东区班组，等待该组接单回执。","state":"待接单","scenes":["route"]},{"title":"写回完工","who":"东区维修员","text":"接单并更换灯具，提交完工记录，保留工单等待夜查。","state":"待复核","scenes":["light"]},{"title":"退回重修","who":"夜巡员","text":"路灯依然不亮。回执写回原工单，由东区班组继续维修。","state":"已退回 · 未关闭","scenes":["light"]}]}]}]}</script>
+<script type="application/json" id="project">{"name":"循光","label":"校园照明报修","scope":"虚构案例 · 模拟数据","mode":"report","sources":{"intake":"教学样本 A · 30 次同杆重复上报。逐次建单产生 30 张工单，按灯杆和未结状态合并后保留 12 张。原始上报仍有 30 条。","route":"教学样本 B · 12 张工单中，10 张命中唯一责任班组，2 张位于交界处。统计截至派单时，未计算维修时长。","night":"教学样本 C · 当晚抽取已报修的 8 盏灯，7 盏复亮，1 盏仍不亮。该样本仅用于说明验收流程。","design":"教学设计稿 · 值班台、灯杆台账与工单服务的职责划分。示例未连接任何校园系统。"},"scenes":[{"id":"scan","name":"扫码报修","goal":"减少重复派工","actor":"报修人 · 扫灯杆码","pain":"同一盏灯接连被报修，值班员容易把一次故障派给好几个人。","action":"读取灯杆编号，找到未关闭的同杆工单，把这次上报追加到原单。","boundary":"灯杆号缺失时请值班员核对位置，保留每一次上报。","status":"模拟验证","refs":["intake"],"rules":["同杆未结单","人工核址"],"data":["灯杆编号","工单状态"],"systems":["报修入口","工单服务"],"guards":["保留原始记录"],"otherGoals":["每次上报可追溯"]},{"id":"route","name":"分区派修","goal":"交界处有人接单","actor":"值班员 · 新工单入列","pain":"两片校区的交界路段没有唯一负责人，工单在班组间来回转。","action":"用灯杆位置匹配责任区。仅在只命中一个班组时自动派发，其余交值班员确认。","boundary":"未收到接单回执时保留待接状态，禁止重复派发。","status":"模拟验证","refs":["route"],"rules":["责任区匹配","人工选组"],"data":["灯杆编号","责任区","工单状态"],"systems":["值班台","工单服务"],"guards":["权限校验","回执防重"]},{"id":"light","name":"夜间复核","goal":"确认路灯真的亮了","actor":"巡检员 · 天黑后复查","pain":"师傅白天填了完工，到了晚上，这盏灯可能依然不亮。","action":"完工后先进入待复核。巡检员夜间确认复亮才关单，仍不亮时退回原班组。","boundary":"没有夜间回执就保持待复核。巡检员不能替维修班组填写完工。","status":"模拟验证","refs":["night"],"rules":["夜间验收","退回原班组"],"data":["工单状态","复亮回执"],"systems":["巡检端","工单服务"],"guards":["权限校验","保留原始记录"],"otherGoals":["每次上报可追溯"]}],"pages":[{"type":"map","label":"全景蓝图","title":"一盏灯报修后，","focus":"谁来确认它亮了？","caption":"点选业务节点，沿连线查看目标、规则和系统。","tip":"先点夜间复核。维修完工和路灯复亮，分别由谁确认？","seconds":45,"initial":"light"},{"type":"value","label":"功能与价值","title":"三个角色，","focus":"分别解决三个问题","caption":"选择角色，核对指标的样本和含义。","tip":"30 是上报次数，12 是工单数，8 是抽查灯数。三个数不能连成转化率。","seconds":55,"rows":[{"scene":"scan","role":"报修人","feature":"同杆上报合并","pain":"反复报修造成重复派工","metric":"30 次上报 → 12 张工单","note":"同批上报，少建 18 张重复单","refs":["intake"],"status":"模拟验证"},{"scene":"route","role":"值班员","feature":"明确归属后派发","pain":"交界路段无人接单","metric":"10 张自动派发，2 张转人工","note":"12 张工单均有处理去向","refs":["route"],"status":"模拟验证"},{"scene":"light","role":"巡检员","feature":"夜查复亮再关单","pain":"白天完工，晚上依然不亮","metric":"抽查 8 盏，7 盏复亮","note":"另 1 盏退回，未计入关单","refs":["night"],"status":"模拟验证"}]},{"type":"architecture","label":"技术架构","title":"谁可以改状态，","focus":"谁负责留下凭据？","caption":"按职责横向阅读，选择模块查看它服务的场景。","tip":"点工单服务。三个入口共享状态约束，避免在各个界面重复实现。","seconds":40,"refs":["design"],"status":"设计中","layers":[{"name":"操作入口","sub":"谁提出动作","items":[{"title":"扫码页","text":"提交灯杆编号和故障","scenes":["scan"]},{"title":"值班台","text":"复核交界处的班组","scenes":["route"]},{"title":"巡检端","text":"提交夜间复亮回执","scenes":["light"]}]},{"name":"业务判断","sub":"什么条件放行","items":[{"title":"重复识别","text":"同杆且存在未结工单","scenes":["scan"]},{"title":"归属匹配","text":"只在唯一命中时派单","scenes":["route"]},{"title":"验收规则","text":"回执确认后才能关单","scenes":["light"]}]},{"name":"状态写入","sub":"谁拥有写权限","items":[{"title":"工单服务","text":"核验角色和当前状态，再写入下一状态","scenes":["scan","route","light"]},{"title":"回执处理","text":"相同回执只处理一次","scenes":["route","light"]}]},{"name":"记录与核验","sub":"哪些事实可追溯","items":[{"title":"灯杆台账","text":"灯杆编号、位置和责任区","scenes":["scan","route"]},{"title":"事件记录","text":"工单号、操作人、前后状态和时间","scenes":["scan","route","light"]}]}],"conclusion":"取舍 · 交界处多一次人工确认，避免把同一张单同时发给两个班组。"},{"type":"data","label":"数据与验证","title":"上报、工单和路灯，","focus":"分别怎么数？","caption":"沿每列往下读，查看数据从哪里来、如何加工、怎样复核。","tip":"先说清每一行代表什么。复亮率只能用已抽查的灯作分母。","seconds":45,"lanes":[{"title":"故障上报","scenes":["scan"],"source":"扫码记录 · 每次提交一行","align":"按灯杆号关联未结工单，保留上报编号","output":"上报与工单对照表 · 提交时更新","check":"30 条上报全部可查，关联到 12 张单","refs":["intake"],"status":"模拟验证"},{"title":"派修归属","scenes":["route"],"source":"值班台 · 每张工单一行","align":"灯杆位置匹配责任区，交界处标记待审","output":"派工清单 · 接单回执到达时更新","check":"10 张自动派发与 2 张人工处理之和为 12","refs":["route"],"status":"模拟验证"},{"title":"亮灯验收","scenes":["light"],"source":"夜巡记录 · 每盏灯每晚一行","align":"按灯杆号和巡查夜去重，区分未查和未亮","output":"夜查结果 · 巡检提交后更新","check":"抽查 8 盏中 7 盏复亮，剩余 1 盏退回","refs":["night"],"status":"模拟验证"}]},{"type":"loop","label":"业务闭环","title":"跟一张工单，","focus":"走到夜间验收","caption":"切换两种结果，逐步查看责任人和工单状态。","tip":"切换到未复亮。即使维修班组已经报完工，系统也要等巡检回执。","seconds":55,"cases":[{"title":"确认复亮","scenes":["scan","route","light"],"status":"虚构示例","refs":["night","design"],"steps":[{"title":"报修","who":"路过的师生","text":"扫码上报东门路灯故障。系统登记灯杆号，检查是否有未结工单。","state":"待派工","scenes":["scan"]},{"title":"判断归属","who":"工单服务","text":"灯杆位于责任区交界处，同时匹配到两个班组。暂停自动派单。","state":"待确认","scenes":["route"]},{"title":"人工确认","who":"值班员","text":"核对现场位置后选定东区班组，等待该组接单回执。","state":"待接单","scenes":["route"]},{"title":"写回完工","who":"东区维修员","text":"接单并更换灯具，提交完工记录，保留工单等待夜查。","state":"待复核","scenes":["light"]},{"title":"验收归档","who":"夜巡员","text":"夜查确认复亮。记录巡检人和时间，关闭工单。","state":"已关闭","scenes":["light"]}]},{"title":"未复亮，退回","scenes":["scan","route","light"],"status":"虚构示例","refs":["night","design"],"steps":[{"title":"报修","who":"路过的师生","text":"扫码上报东门路灯故障。系统登记灯杆号，检查是否有未结工单。","state":"待派工","scenes":["scan"]},{"title":"判断归属","who":"工单服务","text":"灯杆位于责任区交界处，同时匹配到两个班组。暂停自动派单。","state":"待确认","scenes":["route"]},{"title":"人工确认","who":"值班员","text":"核对现场位置后选定东区班组，等待该组接单回执。","state":"待接单","scenes":["route"]},{"title":"写回完工","who":"东区维修员","text":"接单并更换灯具，提交完工记录，保留工单等待夜查。","state":"待复核","scenes":["light"]},{"title":"退回重修","who":"夜巡员","text":"路灯依然不亮。回执写回原工单，由东区班组继续维修。","state":"已退回 · 未关闭","scenes":["light"]}]}]}]}</script>
 <script>'use strict';
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const project=JSON.parse($('#project').textContent);
@@ -244,6 +247,7 @@ let index=0, scene=pages.find(p=>p.type==='map')?.initial||scenes[0].id;
 let explore=project.mode==='explore', why=false, role='', example=0, step=0, timer=0;
 const flag=(pressed)=>`aria-pressed="${!!pressed}"`;
 const matches=o=>(o.scenes||[o.scene]).includes(scene);
+const goals=s=>[s.goal,...(s.otherGoals||[])];
 const badge=o=>o.status?`<span class="badge" data-status="${esc(o.status)}">${esc(o.status)}</span>`:'';
 const refs=o=>o.refs?.length?`<button class="refs" data-refs="${esc(o.refs.join(','))}">查依据 ↗</button>`:'';
 const stamp=o=>`<div class="stamp">${badge(o)}${refs(o)}</div>`;
@@ -268,13 +272,13 @@ function drawTrail(){
   $('#view').textContent=explore?'按页讲解':'场景探索';
   $('#view').title=explore?'退出联动，恢复整页内容':'跟随选中的场景跨页查看';
   $('#trail').hidden=!explore;
-  $('#trail').innerHTML=explore?`<b>跟随场景</b>${seq(scenes,s=>`<button data-select="${s.id}" ${flag(s.id===scene)}>${esc(s.name)}</button>`)}<span class="space"></span><span class="goal">${esc(byId(scene).goal)}</span>${stamp(byId(scene))}`:'';
+  $('#trail').innerHTML=explore?`<b>跟随场景</b>${seq(scenes,s=>`<button data-select="${s.id}" ${flag(s.id===scene)}>${esc(s.name)}</button>`)}<span class="space"></span><span class="goal">${esc(goals(byId(scene)).join(" · "))}</span>${stamp(byId(scene))}`:'';
 }
 function drawer(){
   const s=byId(scene);
   return `<div class="tabs"><button data-tab="why" ${flag(why)}>业务痛点</button><button data-tab="scene" ${flag(!why)}>场景详情</button></div>
     <div class="inside"><h2>${esc(s.name)}</h2>${stamp(s)}
-    ${why?`<h4>卡在哪里</h4><p>${esc(s.pain)}</p><h4>想改变什么</h4><p>${esc(s.goal)}</p>`:
+    ${why?`<h4>卡在哪里</h4><p>${esc(s.pain)}</p><h4>想改变什么</h4><p>${esc(goals(s).join(" · "))}</p>`:
           `<h4>角色与触发</h4><p>${esc(s.actor)}</p><h4>如何处理</h4><p>${esc(s.action)}</p>`}
     <h4>边界与例外</h4><p>${esc(s.boundary)}</p>
     <h4>沿此场景查看</h4><div class="jumps">${jumpButtons()||refs(s)}</div></div>`;
@@ -283,7 +287,7 @@ const bands=[['goal','业务目标','想改变什么'],['name','业务场景','�
 function mapHTML(){
   const rows=seq(bands,([key,label,sub],level)=>{
     const chips=new Map();
-    for(const s of scenes)for(const text of [].concat(s[key])){
+    for(const s of scenes)for(const text of (key==="goal"?goals(s):[].concat(s[key]))){
       if(!chips.has(text))chips.set(text,[]);
       chips.get(text).push(s.id);
     }
@@ -316,23 +320,24 @@ function curves(){
       svg.append(path);
       continue;
     }
-    const n=Math.max(top.length,bottom.length);
-    for(let j=0;j<n;j++){
-      const a=top[Math.floor(j*top.length/n)],b=bottom[Math.floor(j*bottom.length/n)];
-      const x=a.x+a.width/2-area.x,y=a.bottom-area.y,u=b.x+b.width/2-area.x,v=b.top-area.y;
-      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-      const pivot=(Math.max(...top.map(t=>t.bottom))+Math.min(...bottom.map(t=>t.top)))/2-area.y;
-      const mid=top.concat(bottom).reduce((sum,r)=>sum+r.x+r.width/2-area.x,0)/(top.length+bottom.length);
-      path.setAttribute('d',top.length===1||bottom.length===1?`M${x} ${y} C${x} ${pivot} ${u} ${pivot} ${u} ${v}`:`M${x} ${y} C${x} ${pivot} ${mid} ${(y+pivot)/2} ${mid} ${pivot} C${mid} ${(v+pivot)/2} ${u} ${pivot} ${u} ${v}`);
-      path.style.stroke=['var(--gold)','var(--purple)','var(--teal)','var(--teal)','var(--green)'][i-1];
-      svg.append(path);
+    // Every chip is associated with this scene. Never infer pairwise dependencies.
+    const pivot=(Math.max(...top.map(t=>t.bottom))+Math.min(...bottom.map(t=>t.top)))/2-area.y;
+    const mid=top.concat(bottom).reduce((sum,r)=>sum+r.x+r.width/2-area.x,0)/(top.length+bottom.length);
+    for(const [items,above] of [[top,true],[bottom,false]]){
+      for(const box of items){
+        const x=box.x+box.width/2-area.x,y=(above?box.bottom:box.top)-area.y;
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',`M${x} ${y} C${x} ${pivot} ${mid} ${(y+pivot)/2} ${mid} ${pivot}`);
+        path.style.stroke=['var(--gold)','var(--purple)','var(--teal)','var(--teal)','var(--green)'][i-1];
+        svg.append(path);
+      }
     }
   }
 }
 function pickNode(el){
   const ids=el.dataset.ids.split(',');
   scene=ids[(ids.indexOf(scene)+1)%ids.length];
-  why=false;explore=true;
+  why=false;
   drawTrail();
   all('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ids.split(',').includes(scene)));
   $('aside').innerHTML=drawer();
@@ -341,17 +346,17 @@ function pickNode(el){
 }
 const blank=()=>`<div class="panel blank">${esc(byId(scene).name)}在本页没有对应材料。<button data-all>查看整页</button></div>`;
 function valueHTML(p){
-  const rows=p.rows.filter(r=>!explore||matches(r));
+  const rows=p.rows;
   if(!rows.length)return blank();
   const roles=[...new Set(rows.map(r=>r.role))];
   const cards=seq(roles,(r,i)=>`<button class="role panel c${[5,3,2,0][i%4]}" data-role="${i}" ${flag(role===r)}>
     <strong>${esc(r)} <span>↗</span></strong>${seq(rows.filter(o=>o.role===r),o=>`<div><b>${esc(o.feature)}</b><span>${esc(o.pain)}</span></div>`)}</button>`);
-  let table=seq(rows.filter(o=>!role||role===o.role),o=>`<div class="record"><div><small>${esc(o.role)} · ${esc(byId(o.scene).name)}</small><b>${esc(byId(o.scene).goal)}</b></div>
+  let table=seq(rows,o=>`<div class="record ${role?(role===o.role?"spot":""):explore&&matches(o)?"spot":""}"><div><small>${esc(o.role)} · ${esc(byId(o.scene).name)}</small><b>${esc(byId(o.scene).goal)}</b></div>
       <div>${esc(o.feature)}</div><div><em>${esc(o.metric)}</em><small>${esc(o.note)}</small></div>${stamp(o)}</div>`);
   return `<div class="value"><div class="cards roles">${cards}</div><div class="panel ledger"><div class="bar"><h3>目标与结果</h3><button data-reset>${explore?'显示全部场景':'显示全部角色'}</button></div><div class="record columns"><span>角色与业务目标</span><span>对应功能</span><span>结果与口径</span><span>证据状态</span></div>${table}</div></div>`;
 }
 function architectureHTML(p){
-  if(explore&&!p.layers.some(l=>l.items.some(matches)))return blank();
+
   return `<div class="layers">${seq(p.layers,(l,i)=>`<div class="layer c${[3,0,2,5,1,4][i%6]}"><div class="bandTitle"><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></div>
     <div class="modules">${seq(l.items,(m,j)=>`<button data-module="${i},${j}" class="module ${explore?(matches(m)?'lit':'dim'):''}"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></button>`)}</div></div>`)}</div>`;
 }
@@ -360,18 +365,19 @@ function moduleDetail(pair){
   popup(m.title,`<p>${esc(m.text)}</p>${stamp(m.refs?m:p)}<h4>关联场景</h4>${seq(m.scenes,id=>`<article><button data-open="${id}">${esc(byId(id).name)} ↗</button><p>${esc(byId(id).action)}</p></article>`)}`);
 }
 function dataHTML(p){
-  const lanes=p.lanes.filter(o=>!explore||matches(o));
+  if(p.model)return '<section id="pvdHost"></section>';
+  const lanes=p.lanes;
   if(!lanes.length)return blank();
   const sections=[['source','数据源与粒度'],['align','清洗与对齐'],['output','输出与更新'],['check','核验方式']];
-  return `<div class="cards lanes">${seq(lanes,o=>`<section class="panel lane"><h2>${esc(o.title)}</h2>
+  return `<div class="cards lanes">${seq(lanes,o=>`<section class="panel lane ${explore&&matches(o)?"spot":""}"><h2>${esc(o.title)}</h2>
     ${seq(sections,([key,label])=>`<div class="datum"><b>${label}</b><p>${esc(o[key])}</p></div>`)}${stamp(o)}</section>`)}</div>`;
 }
-function cases(){return current().cases.filter(c=>!explore||matches(c))}
+function cases(){return current().cases}
 function loopHTML(){
   const list=cases();
   if(!list.length)return blank();
   const c=list[example];
-  return `<div class="trace"><div class="bar cases">${seq(list,(o,i)=>`<button data-case="${i}" ${flag(example===i)}>${esc(o.title)}</button>`)}<span class="space"></span><button id="play" class="accent">▶ 逐步演示</button></div>
+  return `<div class="trace"><div class="bar cases">${seq(list,(o,i)=>`<button class="${explore&&matches(o)?'spot':''}" data-case="${i}" ${flag(example===i)}>${esc(o.title)}</button>`)}<span class="space"></span><button id="play" class="accent">▶ 逐步演示</button></div>
    <div class="cards steps">${seq(c.steps,(s,i)=>`<button class="step c${[3,5,0,2,4][i%5]}" data-step="${i}" ${flag(i===step)}><small>STEP ${num(i+1)}${explore&&s.scenes&&matches(s)?' · 当前场景':''}</small><strong>${esc(s.title)}</strong><span>${esc(s.who)}</span><b>${esc(s.state)}</b></button>`)}</div>
    <section class="panel traceDetail"><div class="bar"><h2 id="traceTitle"></h2>${stamp(c)}</div><p id="explain" aria-live="polite"></p><div id="change"></div></section></div>`;
 }
@@ -395,9 +401,9 @@ function play(){
   highlight();
 }
 function storyHTML(p){
-  const cards=p.cards.filter(c=>!explore||!c.scenes||matches(c));
+  const cards=p.cards;
   if(!cards.length)return blank();
-  return `<div class="cards stories">${seq(cards,(o,i)=>`<section class="panel story c${i%6}"><em>${num(i+1)}</em><h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>${stamp(o)}</section>`)}</div>`;
+  return `<div class="cards stories">${seq(cards,(o,i)=>`<section class="panel story c${i%6} ${explore&&matches(o)?'spot':''}"><em>${num(i+1)}</em><h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>${stamp(o)}</section>`)}</div>`;
 }
 const renderers={map:mapHTML,value:valueHTML,architecture:architectureHTML,data:dataHTML,loop:loopHTML,story:storyHTML};
 const resize=new ResizeObserver(curves);
@@ -410,6 +416,7 @@ function render(reset=true){
     <div class="meta"><b>${esc(project.scope)}</b>${p.seconds&&!explore?`<span>约 ${p.seconds} 秒</span>`:''}${badge(p)}${refs(p)}</div></div>
     ${renderers[p.type](p)}${p.conclusion?`<p class="conclusion">${esc(p.conclusion)}</p>`:''}`;
   if($('.map')){resize.observe($('.map'));requestAnimationFrame(curves)}
+  if(p.type==='data'&&p.model)ProjectDimensions.mount($('#pvdHost'),p.model,explore?scene:null);
   if(p.type==='loop')highlight();
   $('#prev').disabled=index===0;
   $('#next').disabled=index===n-1;
@@ -421,8 +428,7 @@ function go(i,linked=explore){
   if(i<0||i>=pages.length)return;
   stop(); index=i;explore=linked;step=0;role='';why=false;example=0;
   if(explore&&current().type==='loop'){
-    const first=cases()[0]?.steps.findIndex(s=>s.scenes&&matches(s));
-    step=first>0?first:0;
+    example=Math.max(0,cases().findIndex(matches));
   }
   render();
 }
@@ -465,7 +471,7 @@ document.addEventListener('click',e=>{
   if('tab'in d){why=d.tab==='why';$('aside').innerHTML=drawer();$('aside [aria-pressed=true]').focus({preventScroll:true});return}
   if('all'in d||'reset'in d)return go(index,false);
   if('role'in d){
-    const r=[...new Set(current().rows.filter(o=>!explore||matches(o)).map(o=>o.role))][+d.role];
+    const r=[...new Set(current().rows.map(o=>o.role))][+d.role];
     role=role===r?'':r;render(false);
     $('[data-role="'+d.role+'"]').focus({preventScroll:true});
     if(innerWidth<=640)$('.ledger').scrollIntoView({block:'nearest'});return;
