@@ -6,9 +6,9 @@
 
 **让 AI 开发的项目，不只做得出来，更能让人看懂、讲清、回查。**
 
-面向多种 Agent 平台的开源 Skill，将业务、技术、数据与证据组织为可离线打开的交互 HTML。
+面向多种 Agent 平台的开源 Skill，把项目资料、业务、技术、数据与证据组织成可离线打开的交互 HTML。既能现场汇报，也能顺着一个业务问题追查实现、试算规则和核对结果。
 
-[下载 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
+[下载稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[试用 v3.0 Beta 2](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
 
 </div>
 
@@ -16,10 +16,28 @@
 
 <div align="center">
 
-**实际项目展示：饭点到 · AI 备餐智能体**<br>
+**实际项目展示（稳定版）：饭点到 · AI 备餐智能体**<br>
 从备餐业务全景，到角色、技术架构，再到数据对象的关系与用途。
 
 </div>
+
+## v3.0 Beta 2：让项目拆解真正可交互
+
+从“看懂项目”进一步走向“查证项目”。同一份项目档案可供交互汇报与七页项目拆解复用。
+
+| 想弄清什么？ | Beta 2 能做什么 |
+| --- | --- |
+| 一个业务判断从哪里来？ | 全景蓝图 → 场景拆解 → 技术架构，逐步查到实现依据。 |
+| 数据如何流动、如何支持功能？ | 数据维度与时点回放，区分当时已知与后来出现的信息。 |
+| 改一个条件会发生什么？ | 规则推演，更改输入、观察计算和决策变化。 |
+| 哪些样本不符合总体结论？ | 多维交叉分析、指标复算与反例回查。 |
+| 哪些功能还有问题或证据缺口？ | 进度诊断、问题复核、改动影响与版本对照。 |
+
+汇报模式同时支持不同篇幅、分段时间预算与演讲辅助。两种模式皆支持手机、平板、电脑和大屏布局切换，以及深浅主题。
+
+**[下载 Beta 2 安装包](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/project-visual-report.zip)** · [完整发布说明与验收](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2) · [Beta 2 源码](https://github.com/ccking78/project-visual-report/tree/v3.0.0-beta.2)
+
+本次预发布已通过 50 项单元测试及两份虚构案例的 1,199 项离线浏览器断言；实体移动设备、豆包与 DeepSeek Harness 尚未重新实测。下方饭点到演示与独立公开示例仍为已经发布的稳定版案例，并非 Beta 2 新效果。
 
 ## 不只是生成一份好看的报告
 
@@ -64,7 +82,7 @@
 
 ## 快速开始
 
-**1. 下载并安装。** [下载 v2.4.0 安装包](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)，保留完整的 `project-visual-report/` 目录。按宿主的技能入口安装：
+**1. 选择版本并安装。** [稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)适用于日常使用；[Beta 2](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/project-visual-report.zip)适用于试用重构功能，建议在独立目录体验。保留完整的 `project-visual-report/` 目录。下表为稳定版的宿主安装与实测范围：
 
 | 平台 | 安装与调用 | 验证范围 |
 | --- | --- | --- |
@@ -144,10 +162,11 @@ python -B -X utf8 skills/project-visual-report/scripts/audit.py campus.html --sh
 
 - 汇报中的“已实现”“已验证”“模拟验证”“设计中”“待核”不可混用。
 - HTML 导出会内嵌数据；保留证据边界，只使用获准公开的材料。
-- 真实项目的结论须基于经核验的输入，仓库案例均为虚构教学材料。
+- 真实项目的结论须基于经核验的输入，公开入门案例为虚构教学材料；饭点到展示为已公开的模拟环境成果，不代表真实运营绩效。
 
 ## 版本演进
 
+- **[v3.0.0-beta.2（预发布）](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)**：重构项目拆解七视图，支持跨页联动、规则实时推演、多维分析和进度诊断；汇报增加讲解路线与演讲辅助。保留 v2.4.0 为最新稳定版。
 - **[v2.4.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.4.0)**：新增跨宿主安装说明、离线能力自检、三份样例构建与九组交互检查；两种模式的功能、样式及原有生成器保持不变。
 - **[v2.3.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.3.0)**：包含 v2.2 项目档案、路径依据及诊断影响分析；新增独立数据维度和数据分析、四视图、对象联动、时点回放与指标反查，保留原汇报模式。
 - **[v2.1.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.1.0)**：数据关系、经营对照和交互验收。[原维修示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [原五页示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
