@@ -8,7 +8,7 @@
 
 面向多种 Agent 平台的开源 Skill，把项目资料、业务、技术、数据与证据组织成可离线打开的交互 HTML。既能现场汇报，也能顺着一个业务问题追查实现、试算规则和核对结果。
 
-[下载稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[试用 v3.0 Beta 2](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
+[下载稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[直接体验 Beta 2 示范 HTML](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html)　·　[Beta 2 发布页](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
 
 </div>
 
@@ -37,7 +37,17 @@
 
 **[下载 Beta 2 安装包](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/project-visual-report.zip)** · [完整发布说明与验收](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2) · [Beta 2 源码](https://github.com/ccking78/project-visual-report/tree/v3.0.0-beta.2)
 
-本次预发布已通过 50 项单元测试及两份虚构案例的 1,199 项离线浏览器断言；实体移动设备、豆包与 DeepSeek Harness 尚未重新实测。下方饭点到演示与独立公开示例仍为已经发布的稳定版案例，并非 Beta 2 新效果。
+本次预发布已通过 50 项单元测试及两份虚构案例的 1,199 项离线浏览器断言；实体移动设备、豆包与 DeepSeek Harness 尚未重新实测。原有动图、截图与四份旧示范属于稳定版，另有以下专为 Beta 2 制作的新模范示例。
+
+### 无需安装：饭点到 · Beta 2 模范示例
+
+**[直接下载七页交互 HTML](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html)**，双击即可离线打开。
+
+- 5 层技术架构、23 个概念技术模块、25 条依赖。
+- 6 类、18 个数据对象、23 条关联、39 项数据用途；3 条流转路径。
+- 推荐查看第 3 页「技术架构」、第 4 页「数据维度」，以及第 5 页「规则推演」中的「提前 1 秒」。
+
+公开教学示范的技术关系、规则和数据均为独立虚构，非饭点到实际实现或经营结果。新增示例通过 579 项离线浏览器断言。
 
 ## 不只是生成一份好看的报告
 
