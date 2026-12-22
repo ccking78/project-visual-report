@@ -103,7 +103,7 @@ def validate(d):
     demand(not PRIVATE.search(json.dumps(clean,ensure_ascii=False)),'疑似个人路径或凭据，先脱敏再构建')
     return clean
 
-def build(d):
+def build(d, plan=None):
     d=validate(d)
     raw=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('&',r'\u0026').replace('<',r'\u003c').replace('>',r'\u003e')
     def read(name):
@@ -112,7 +112,18 @@ def build(d):
     if any(p['type']=='data' and 'model' in p for p in d['pages']):
         values['CSS']+='\n'+read('dimensions.css')
         values['JS']=read('dimensions.js')+'\n'+values['JS']
-    return re.sub(r'@@(TITLE|CSS|JS|JSON)@@',lambda match:values[match[1]],read('shell.html'))
+    from runpy import run_path
+    mount = run_path(str(Path(__file__).with_name('finish.py')))['mount']
+    helper = run_path(str(Path(__file__).with_name('talk.py')))
+    plan = helper['legacy_plan'](d['pages']) if plan is None else plan
+    helper['check'](plan)
+    demand(len(plan['pages']) == len(d['pages']), '讲解页数与报告不符')
+    if plan.get('routes'):
+        budgets = {row[0]: sum(row[1:5]) for row in plan['routes'][0]['steps']}
+        for i, page in enumerate(d['pages'], 1):
+            demand('seconds' not in page or page['seconds'] == budgets.get(i), f'第 {i} 页的秒数与第一条路线冲突')
+    result = mount(re.sub(r'@@(TITLE|CSS|JS|JSON)@@',lambda match:values[match[1]],read('shell.html')))
+    return helper['attach'](result, plan, legacy=True)
 
 def notes(d):
     pages=d['pages']
@@ -129,21 +140,33 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('input',type=Path)
     ap.add_argument('output',type=Path)
+    ap.add_argument('--talk',type=Path,help='公开演讲计划 JSON')
     ap.add_argument('--notes',type=Path,help='根据每页的 speech 和 cue 同步输出讲稿')
     ap.add_argument('--force',action='store_true',help='仅覆盖已获授权的同名输出')
     args=ap.parse_args()
     try:
         d=json.loads(args.input.read_text(encoding='utf-8-sig'))
+        plan=None
+        if args.talk:
+            from runpy import run_path
+            helper=run_path(str(Path(__file__).with_name('talk.py')))
+            plan=helper['read_plan'](args.talk)
+            helper['check'](plan)
+            if args.notes and plan.get('routes'):
+                rows=plan['routes'][0]['steps']
+                demand([r[0] for r in rows]==list(range(1,len(d['pages'])+1)), '同步讲稿要求首路线按原顺序覆盖全部页')
+                for page,row in zip(d['pages'],rows):
+                    page.setdefault('seconds',sum(row[1:5]))
         note=notes(d) if args.notes else None
         for page in d['pages']:
             for key in ('speech','cue'):
                 page.pop(key,None)
-        body=build(d)
+        body=build(d,plan)
         targets=[(args.output,body,'.html')]
         if args.notes:
             targets.append((args.notes,note,'.md'))
         for path,_,ext in targets:
-            demand(path.resolve()!=args.input.resolve() and path.suffix.lower()==ext,'输出路径需要独立的 '+ext+' 文件')
+            demand(path.resolve()!=args.input.resolve() and (not args.talk or path.resolve()!=args.talk.resolve()) and path.suffix.lower()==ext,'输出路径需要独立的 '+ext+' 文件')
             demand(args.force or not path.exists(),f'{path.name} 已存在，另选文件名或确认可覆盖')
         for path,text,_ in targets:
             path.parent.mkdir(parents=True,exist_ok=True)

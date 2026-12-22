@@ -1,0 +1,330 @@
+{
+  "brand": "栖岸维修",
+  "byline": "虚构教学案例",
+  "topic": "服务蓝图",
+  "title": [
+    "一张报修单，",
+    "如何走到验收？"
+  ],
+  "scope": "模拟样例 · 10 张工单",
+  "default": "assign",
+  "layers": [
+    {
+      "kind": "goal",
+      "name": "服务目标",
+      "hint": "虚拟样例",
+      "nodes": [
+        {
+          "id": "reach",
+          "label": "按时响应",
+          "note": "跟踪每张报修单首次被接手的时间。",
+          "value": "9/10",
+          "unit": "单",
+          "source": "sample"
+        },
+        {
+          "id": "visit",
+          "label": "如约上门",
+          "note": "预约承诺仅在确认后生效。",
+          "value": "8/10",
+          "unit": "单",
+          "source": "sample"
+        },
+        {
+          "id": "reopen",
+          "label": "返修未结",
+          "note": "验收不通过的申请须继续跟进。",
+          "value": "1",
+          "unit": "单",
+          "source": "sample"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "name": "处理场景",
+      "hint": "选择查看",
+      "nodes": [
+        {
+          "id": "take",
+          "label": "登记报修",
+          "note": "先记录报修人描述，再核对服务区域。",
+          "tag": "前台",
+          "icon": "inbox"
+        },
+        {
+          "id": "assign",
+          "label": "匹配技师",
+          "note": "找出满足时段及技能要求的值班人员。",
+          "tag": "调度",
+          "icon": "users"
+        },
+        {
+          "id": "accept",
+          "label": "回访验收",
+          "note": "回访处理完成的订单，必要时安排返修。",
+          "tag": "客服",
+          "icon": "check"
+        }
+      ]
+    },
+    {
+      "kind": "decision",
+      "name": "判断依据",
+      "hint": "按岗判断",
+      "nodes": [
+        {
+          "id": "urgent",
+          "label": "优先级",
+          "note": "按风险和服务时间确认响应顺序。"
+        },
+        {
+          "id": "skill",
+          "label": "技能与档期",
+          "note": "要求技师具备维修资格且可按时到场。"
+        },
+        {
+          "id": "confirm",
+          "label": "用户验收",
+          "note": "只有申请人确认后才可关闭。"
+        }
+      ],
+      "groups": [
+        "分级",
+        "派工",
+        "验收"
+      ]
+    },
+    {
+      "kind": "data",
+      "name": "数据对象",
+      "hint": "关联工单",
+      "nodes": [
+        {
+          "id": "ticket",
+          "label": "报修单",
+          "note": "每张工单有独立编号。"
+        },
+        {
+          "id": "roster",
+          "label": "班次表",
+          "note": "每名技师的可用时段。"
+        },
+        {
+          "id": "reply",
+          "label": "回访记录",
+          "note": "保留验收回执与失败原因。"
+        }
+      ]
+    },
+    {
+      "kind": "system",
+      "name": "业务系统",
+      "hint": "演示环境",
+      "nodes": [
+        {
+          "id": "intake",
+          "label": "受理台",
+          "note": "受理后返回工单号。"
+        },
+        {
+          "id": "dispatch",
+          "label": "派工台",
+          "note": "更新当班技师分配。"
+        },
+        {
+          "id": "return",
+          "label": "回访台",
+          "note": "回写用户确认结果。"
+        }
+      ]
+    },
+    {
+      "kind": "guard",
+      "name": "基础保障",
+      "hint": "授权与留痕",
+      "nodes": [
+        {
+          "id": "role",
+          "label": "岗位授权",
+          "note": "限制所见资料。"
+        },
+        {
+          "id": "check",
+          "label": "重复检查",
+          "note": "同一时段只安排一次。"
+        },
+        {
+          "id": "log",
+          "label": "操作记录",
+          "note": "按工单保留验收轨迹。"
+        }
+      ]
+    }
+  ],
+  "scenes": {
+    "take": {
+      "question": "哪张工单需要先接？",
+      "role": "前台",
+      "problem": "集中报修时，紧急工单容易被淹没。",
+      "answer": "先核对工单的风险等级，再派给值班人员。",
+      "steps": [
+        [
+          "登记",
+          "生成报修单，记下时间。"
+        ],
+        [
+          "分级",
+          "急单加急，剩余按时间排队。"
+        ]
+      ],
+      "boundary": "仅演示流程，所有数字均为虚构。",
+      "outcome": "10 单中 9 单按时响应。",
+      "evidence": [
+        "sample"
+      ],
+      "edges": [
+        [
+          "reach",
+          "take",
+          "首次接单时间用于判断响应。"
+        ],
+        [
+          "take",
+          "urgent",
+          "登记时明确紧急程度。"
+        ],
+        [
+          "urgent",
+          "ticket",
+          "从工单读取风险说明。"
+        ],
+        [
+          "ticket",
+          "intake",
+          "受理台创建工单。"
+        ],
+        [
+          "intake",
+          "role",
+          "岗位限定可见工单。"
+        ]
+      ]
+    },
+    "assign": {
+      "question": "谁能按约到场？",
+      "role": "调度",
+      "problem": "重复安排会造成爽约。",
+      "answer": "优先筛选有资质、时间不冲突的技师。",
+      "steps": [
+        [
+          "找人",
+          "按技能过滤可用技师。"
+        ],
+        [
+          "定时",
+          "核对时段，确认派工。"
+        ]
+      ],
+      "boundary": "仅演示流程，所有数字均为虚构。",
+      "outcome": "10 单中 8 单按时到场。",
+      "evidence": [
+        "sample"
+      ],
+      "edges": [
+        [
+          "visit",
+          "assign",
+          "派工时要保留预约时段。"
+        ],
+        [
+          "assign",
+          "skill",
+          "派工须先核对技能和时段。"
+        ],
+        [
+          "skill",
+          "roster",
+          "可用时段由班次决定。"
+        ],
+        [
+          "roster",
+          "dispatch",
+          "派工台读取排班信息。"
+        ],
+        [
+          "dispatch",
+          "check",
+          "派工前复核冲突。"
+        ],
+        [
+          "skill",
+          "ticket",
+          "从报修单读取服务项目。"
+        ],
+        [
+          "ticket",
+          "dispatch",
+          "派工台核对工单的预约时间。"
+        ]
+      ]
+    },
+    "accept": {
+      "question": "完工就能关单吗？",
+      "role": "客服",
+      "problem": "技师标记完工时，故障可能还没有真正消除。",
+      "answer": "回访确认后再关闭，不通过则返修。",
+      "steps": [
+        [
+          "回访",
+          "请用户确认维修效果。"
+        ],
+        [
+          "记录",
+          "写入验收结果，未通过的保留。"
+        ]
+      ],
+      "boundary": "仅演示流程，所有数字均为虚构。",
+      "outcome": "1 单需继续跟进。",
+      "evidence": [
+        "sample"
+      ],
+      "edges": [
+        [
+          "reopen",
+          "accept",
+          "未解决的工单进入返修。"
+        ],
+        [
+          "accept",
+          "confirm",
+          "以用户确认为准。"
+        ],
+        [
+          "confirm",
+          "reply",
+          "验收结论写入回访记录。"
+        ],
+        [
+          "reply",
+          "return",
+          "回访台负责查询及记录。"
+        ],
+        [
+          "return",
+          "log",
+          "保留回访结果的变更轨迹。"
+        ]
+      ]
+    }
+  },
+  "evidence": {
+    "sample": {
+      "title": "工单口径",
+      "scope": "同一组 10 单 · 虚构",
+      "claim": "9 单按时响应，8 单按约到场，1 单需要返修。",
+      "limit": "三个指标可以来自同一张工单，不可直接相加。",
+      "source": "本页自带的教学样例"
+    }
+  }
+}

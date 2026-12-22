@@ -8,9 +8,13 @@
 
 面向多种 Agent 平台的开源 Skill，将业务、技术、数据与证据组织为可离线打开的交互 HTML。
 
-[下载 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
+[稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
 
 </div>
+
+> **v3.0.0-beta.2（预发布）**：七页项目拆解、跨页联动、规则推演、进度诊断，以及可复用的汇报档案与演讲时间规划。适合试用；正式稳定版仍为 v2.4.0。[Beta 发布说明与下载](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)。
+>
+> 原有饭点到截图与四份示例来自已公开的稳定版，不是本次 Beta 的实测结果。Beta 尚未在实体移动设备或豆包、DeepSeek Harness 中重新实测。
 
 ![饭点到项目交互汇报和数据专题拆解的实际操作演示。](docs/project-tour.gif)
 

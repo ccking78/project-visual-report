@@ -5,7 +5,7 @@ import json
 import re
 from playwright.sync_api import sync_playwright
 
-SIZES=[(1440,900),(1366,768),(1024,768),(820,1180),(390,844),(320,568),(844,390)]
+SIZES=[(1920,1080),(1440,900),(1366,768),(1024,768),(820,1180),(390,844),(320,568),(844,390)]
 
 def demand(value,msg):
     if not value:
@@ -20,7 +20,8 @@ def verify(page, step, dest, num):
         page.locator(step['scroll']).scroll_into_view_if_needed()
     if 'advance' in step:
         page.clock.fast_forward(step['advance'])
-    page.wait_for_timeout(60)
+    if 'ready' in step:page.locator(step['ready']).wait_for(state='visible')
+    if not getattr(page,'_pv_frozen',False):page.evaluate('() => new Promise(done => requestAnimationFrame(()=>done(true)))')
     for sel in step.get('visible',[]):
         page.locator(sel).wait_for(state='visible')
     for sel,count in step.get('count',{}).items():
@@ -65,7 +66,7 @@ def main():
             tab.on('pageerror',lambda err:errors.append(f'{w} JS {str(err)[:180]}'))
             tab.on('request',lambda req:None if req.url==a.html.resolve().as_uri() or req.url.startswith(('data:','blob:')) else errors.append(f'{w} external resource'))
             try:
-                if plan.get('clock'):tab.clock.install()
+                if plan.get('clock'):tab.clock.install();tab._pv_frozen=True
                 tab.goto(a.html.resolve().as_uri())
                 tab.evaluate('document.fonts.ready.then(()=>true)')
                 for i,step in enumerate(plan['steps'],1):

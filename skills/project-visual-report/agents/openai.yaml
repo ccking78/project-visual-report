@@ -1,4 +1,4 @@
 interface:
   display_name: "项目可视化与交互汇报"
-  short_description: "按页讲解项目成果，或沿业务决策探索数据、源码、运行证据和待验证问题"
+  short_description: "从业务追到数据与证据，用一份档案生成多种时长的交互汇报"
   default_prompt: "请用 $project-visual-report 根据我的目标选择汇报模式或项目拆解模式，从业务场景追到实现和证据，明确验证范围，并按需交付实测的离线交互 HTML。"

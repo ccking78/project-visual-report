@@ -37,9 +37,13 @@ document.querySelectorAll("[data-pv-id]").forEach(el =>
 
 有这类需求时按[数据维度](dimensions.md)选用定制交互或内置组件。使用组件时，正文中放一次 `<!--pv:dimensions-->` 标记，原命令可追加 --dimensions model.json。动作随场景变化，指标需要指向来源对象。检查覆盖范围、分组联结和数值变化。
 
+## 演讲组件
+
+完整汇报在持久导航标记页码与当前页，按[时长规划与演讲助手](timing.md)给 compose.py 追加 `--talk plan.json`。仅组装片段时在合成完整文档后接入。额外检测总预算、开始、翻页、暂停、重置、收起、计时中切换显示模式和已启用的进阶项。公开提示与私人讲稿分开。
+
 ## 比较与验收
 
-创建项目专属的验收计划，再执行 `python -B scripts/check_report.py deck.html plan.json qa-new`。使用有 Playwright 的 Python 和本机 Chromium，可用 `--browser` 指定浏览器。默认离线检查 7 种宽度。仅在本次可信的生成文件上跑脚本。自定义布局请改选择器和验收数量。示意如下。
+先复用与当前页面匹配的计划。已有 Node 和 Chrome 可用 [四端验收](views.md)。已有 Playwright 或需快进、滚动时执行 `python -B scripts/check_report.py deck.html plan.json qa-new`。使用有 Playwright 的 Python 和本机 Chromium，可用 `--browser` 指定浏览器。默认离线检查 8 种视口。仅在本次可信的生成文件上跑脚本。自定义布局请改选择器和验收数量。示意如下。
 
 ```json
 {"steps":[

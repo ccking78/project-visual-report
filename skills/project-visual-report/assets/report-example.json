@@ -1,0 +1,310 @@
+{
+  "version": "3.0-b1",
+  "pages": [
+    {
+      "type": "blueprint",
+      "speech": {
+        "priority": 0,
+        "core": "报修要跟到用户验收，三项指标都基于同一组虚构工单。",
+        "cue": "点回访验收，核对返修未结。",
+        "short": "10 张虚构工单中，1 张仍待返修。",
+        "quickCue": "指向返修未结。",
+        "bridge": "两类岗位分别怎么处理？"
+      }
+    },
+    {
+      "type": "value",
+      "label": "岗位与结果",
+      "title": [
+        "如约上门率持平，",
+        "返修有什么变化？"
+      ],
+      "scope": "虚构工单 · 新旧流程各 10 单",
+      "content": {
+        "roles": [
+          {
+            "id": "dispatcher",
+            "label": "调度",
+            "hint": "派工",
+            "actions": [
+              {
+                "label": "核对预约",
+                "pain": "同一时段重复派工",
+                "scene": "assign",
+                "module": "conflict"
+              }
+            ]
+          },
+          {
+            "id": "support",
+            "label": "客服",
+            "hint": "受理与回访",
+            "actions": [
+              {
+                "label": "核验回访",
+                "pain": "完工后过早关单",
+                "scene": "accept",
+                "module": "finish"
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          {
+            "name": "如约上门",
+            "caption": "按工单去重",
+            "scope": "各 10 单",
+            "roles": [
+              "dispatcher"
+            ],
+            "scene": "assign",
+            "proof": "sample",
+            "metric": "attend"
+          },
+          {
+            "name": "返修未结",
+            "caption": "只看最后一次回访",
+            "scope": "各 10 单",
+            "roles": [
+              "support"
+            ],
+            "scene": "accept",
+            "proof": "sample",
+            "metric": "repair"
+          }
+        ],
+        "note": "虚构数据仅供教学。两个指标可能落在同一张工单上。"
+      },
+      "speech": {
+        "priority": 1,
+        "core": "如约率持平，返修未结减少一单。",
+        "cue": "点调度和客服，分别核对结果。",
+        "short": "两个结果不能相加。",
+        "quickCue": "指向两行结果。",
+        "bridge": "检查派工规则。"
+      }
+    },
+    {
+      "type": "architecture",
+      "when": "detail",
+      "speech": {
+        "priority": 2,
+        "core": "技能匹配和时段不冲突都满足才能派工。",
+        "cue": "选择匹配技师，点预约校验。",
+        "short": "时段需防重。",
+        "quickCue": "选择预约校验。",
+        "bridge": "看不同片区的表现。"
+      }
+    },
+    {
+      "type": "data",
+      "label": "数据维度",
+      "when": "detail",
+      "speech": {
+        "priority": 2,
+        "core": "总体相同不代表每个片区都一样。",
+        "cue": "查看如约率，比较东区和北区。",
+        "short": "东区和北区变化相反。",
+        "quickCue": "切片区看差异。",
+        "bridge": "看验收怎样触发返修。"
+      }
+    },
+    {
+      "type": "loop",
+      "when": "detail",
+      "label": "验收闭环",
+      "title": [
+        "技师说修好了，",
+        "谁能决定结案？"
+      ],
+      "scope": "虚构流程示例",
+      "content": {
+        "cases": [
+          {
+            "id": "callback",
+            "label": "回访",
+            "ref": "示意工单",
+            "title": "报修仍未解决时怎样留单？",
+            "scenes": [
+              "take",
+              "assign",
+              "accept"
+            ],
+            "proof": "sample",
+            "summary": "用户未确认解决，继续返修。",
+            "limit": "情景示意，无真实时间戳。",
+            "steps": [
+              {
+                "label": "受理",
+                "actor": "客服",
+                "action": "记录申请",
+                "time": "首次联系",
+                "detail": "记录申请，核对紧急程度。",
+                "result": "待派工",
+                "module": "request",
+                "object": "ticket"
+              },
+              {
+                "label": "派工",
+                "actor": "调度",
+                "action": "确认时段",
+                "time": "上门前",
+                "detail": "选定具备技能且时段可用的技师。",
+                "result": "已预约",
+                "module": "conflict",
+                "object": "slot"
+              },
+              {
+                "label": "回访",
+                "actor": "客服",
+                "action": "核验结果",
+                "time": "维修后",
+                "detail": "用户反馈仍未解决，保留工单并安排返修。",
+                "result": "未结案",
+                "module": "finish",
+                "object": "reply"
+              }
+            ]
+          }
+        ]
+      },
+      "speech": {
+        "priority": 2,
+        "core": "一次维修后仍要核对用户反馈。",
+        "cue": "选回访查看本次结果。",
+        "short": "未通过就保留。",
+        "quickCue": "看最后一步。",
+        "bridge": "回到工单与口径。"
+      }
+    }
+  ],
+  "editions": {
+    "demo": {
+      "order": [
+        "blueprint",
+        "value",
+        "architecture",
+        "data",
+        "loop"
+      ],
+      "flags": {
+        "detail": true
+      },
+      "routes": [
+        {
+          "name": "三分钟演示",
+          "total": 180,
+          "qa": 0,
+          "reserve": 12,
+          "steps": [
+            [
+              "blueprint",
+              21,
+              5,
+              0,
+              2,
+              15
+            ],
+            [
+              "value",
+              20,
+              6,
+              0,
+              2,
+              13
+            ],
+            [
+              "architecture",
+              24,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              "data",
+              26,
+              10,
+              2,
+              2,
+              0
+            ],
+            [
+              "loop",
+              25,
+              6,
+              7,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "一分钟说明",
+          "total": 60,
+          "qa": 0,
+          "reserve": 4,
+          "steps": [
+            [
+              "blueprint",
+              21,
+              5,
+              0,
+              2,
+              15
+            ],
+            [
+              "value",
+              20,
+              6,
+              0,
+              2,
+              13
+            ]
+          ]
+        }
+      ],
+      "adapt": true,
+      "custom": true,
+      "review": true
+    },
+    "brief": {
+      "order": [
+        "blueprint",
+        "value",
+        "architecture",
+        "data",
+        "loop"
+      ],
+      "flags": {
+        "detail": false
+      },
+      "routes": [
+        {
+          "name": "一分钟说明",
+          "total": 60,
+          "qa": 0,
+          "reserve": 4,
+          "steps": [
+            [
+              "blueprint",
+              21,
+              5,
+              0,
+              2,
+              15
+            ],
+            [
+              "value",
+              20,
+              6,
+              0,
+              2,
+              13
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

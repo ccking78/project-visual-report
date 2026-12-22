@@ -1,0 +1,481 @@
+{
+  "version": "3.0-b2",
+  "id": "repair",
+  "snapshot": "training-a",
+  "map": {
+    "project": "repair",
+    "title": "维修派单",
+    "version": "training-a",
+    "scope": "虚构教学材料 · 非真实业绩",
+    "nodes": [
+      {
+        "id": "intake",
+        "title": "按原号登记报修",
+        "kind": "受理",
+        "summary": "受理员登记服务片区和报修内容，改约保留原工单号。",
+        "state": "虚构示例",
+        "details": {
+          "输入和判断": "受理员登记服务片区和报修内容，改约保留原工单号。",
+          "校验": "同一号码在受理量中只计一次。"
+        },
+        "refs": [
+          "guide"
+        ]
+      },
+      {
+        "id": "match",
+        "title": "核对可用时段",
+        "kind": "调度",
+        "summary": "同一技师的两个有效预约不能重叠。",
+        "state": "虚构示例",
+        "details": {
+          "输入和判断": "同一技师的两个有效预约不能重叠。",
+          "校验": "按半开时间区间比较，前一单结束时可以开始下一单。"
+        },
+        "refs": [
+          "guide"
+        ]
+      },
+      {
+        "id": "dispatch",
+        "title": "派工并保留历史",
+        "kind": "履约",
+        "summary": "通过时段校验后，调度保留当前有效预约。",
+        "state": "虚构示例",
+        "details": {
+          "输入和判断": "通过时段校验后，调度保留当前有效预约。",
+          "校验": "改约后旧时段失效，每单只保留一个有效预约。"
+        },
+        "refs": [
+          "guide"
+        ]
+      },
+      {
+        "id": "check",
+        "title": "回访后决定结案",
+        "kind": "回访",
+        "summary": "回访员核对本次工单的最后一条回访。",
+        "state": "虚构示例",
+        "details": {
+          "输入和判断": "回访员核对本次工单的最后一条回访。",
+          "校验": "仍需返修时继续跟进。"
+        },
+        "refs": [
+          "guide"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "slot",
+        "source": "intake",
+        "target": "match",
+        "kind": "依赖",
+        "label": "获取报修工单",
+        "reason": "以工单号绑定本次预约。",
+        "basis": "有据",
+        "refs": [
+          "guide"
+        ]
+      },
+      {
+        "id": "plan",
+        "source": "match",
+        "target": "dispatch",
+        "kind": "依赖",
+        "label": "标出可派时段",
+        "reason": "时间冲突时不能直接派给同一技师。",
+        "basis": "有据",
+        "refs": [
+          "guide"
+        ]
+      },
+      {
+        "id": "visit",
+        "source": "dispatch",
+        "target": "check",
+        "kind": "流程",
+        "label": "预约结束后回访",
+        "reason": "先后顺序无法证明修改派工算法一定改变回访结果。",
+        "basis": "有据",
+        "refs": [
+          "guide"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "id": "service",
+        "title": "报修到验收",
+        "question": "已经有预约，这个时段能派工吗？",
+        "unit": "工单 · 虚构示例",
+        "scope": "此处以单人预约为例，不考虑跨班次。",
+        "start": "intake",
+        "edges": [
+          "slot",
+          "plan",
+          "visit"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "guide",
+        "title": "维修派单约定",
+        "locator": "教学示例 · 工单、预约与回访",
+        "scope": "虚构场景",
+        "summary": "一个工单号，每次仅一条有效预约，多次回访按最后一次判定是否结案。预约的结束时间不占用下一时段。"
+      },
+      {
+        "id": "pairs",
+        "title": "虚构分组明细",
+        "locator": "教学示例 · analysis.rows",
+        "scope": "4 对分组，每侧 10 单",
+        "summary": "按片区和受理量分组。每组只给出如约上门和返修的合计。"
+      }
+    ],
+    "findings": [
+      {
+        "id": "north",
+        "node": "dispatch",
+        "kind": "证据缺口",
+        "title": "北区少一单如约到场，原因未知",
+        "observation": "Q4 两侧均受理 3 单，如约到场从 3 单降至 2 单。",
+        "impact": "总体持平会掩盖北区的退步。",
+        "check": "需要 Q4 的预约变更与实际到场记录。",
+        "accept": "逐单核到有效预约、到场时间和变更原因。",
+        "refs": [
+          "pairs"
+        ]
+      }
+    ]
+  },
+  "start": {
+    "take": [
+      "service",
+      "intake"
+    ],
+    "assign": [
+      "service",
+      "match"
+    ],
+    "accept": [
+      "service",
+      "check"
+    ]
+  },
+  "paths": {
+    "service": {
+      "scene": "assign",
+      "flow": "visit"
+    }
+  },
+  "modules": {
+    "intake": "request",
+    "match": "conflict",
+    "dispatch": "calendar",
+    "check": "finish"
+  },
+  "roles": {
+    "intake": "受理员",
+    "match": "调度",
+    "dispatch": "调度",
+    "check": "回访员"
+  },
+  "headings": {
+    "data": {
+      "title": [
+        "一张工单，",
+        "怎样关联改约和回访？"
+      ],
+      "scope": "3 个对象 · 2 条关系"
+    },
+    "analysis": {
+      "title": [
+        "总体持平，",
+        "哪个片区少了一单？"
+      ],
+      "scope": "虚构对照 · 每侧 10 单"
+    }
+  },
+  "dictionary": {
+    "ticket": {
+      "node": "intake",
+      "kind": "虚构示例",
+      "refs": [
+        "guide"
+      ]
+    },
+    "slot": {
+      "node": "match",
+      "kind": "虚构示例",
+      "refs": [
+        "guide"
+      ]
+    },
+    "reply": {
+      "node": "check",
+      "kind": "虚构示例",
+      "refs": [
+        "guide"
+      ]
+    }
+  },
+  "joinRefs": {
+    "ticket/slot": [
+      "guide"
+    ],
+    "ticket/reply": [
+      "guide"
+    ]
+  },
+  "features": {
+    "match": "排期校验",
+    "dispatch": "派工",
+    "check": "结案"
+  },
+  "uses": [
+    {
+      "object": "ticket",
+      "feature": "match",
+      "kind": "间接",
+      "why": "按工单定位预约。",
+      "missing": "先查工单号。",
+      "refs": [
+        "guide"
+      ]
+    },
+    {
+      "object": "slot",
+      "feature": "match",
+      "kind": "直接",
+      "why": "取技师当前有效时段。",
+      "missing": "无法认定可用。",
+      "refs": [
+        "guide"
+      ]
+    },
+    {
+      "object": "slot",
+      "feature": "dispatch",
+      "kind": "直接",
+      "why": "确认本次有效预约。",
+      "missing": "暂停派工。",
+      "refs": [
+        "guide"
+      ]
+    },
+    {
+      "object": "ticket",
+      "feature": "check",
+      "kind": "直接",
+      "why": "按工单取最后一条回访。",
+      "missing": "退回核对。",
+      "refs": [
+        "guide"
+      ]
+    },
+    {
+      "object": "reply",
+      "feature": "check",
+      "kind": "直接",
+      "why": "依据回访结果判断返修。",
+      "missing": "保持待回访。",
+      "refs": [
+        "guide"
+      ]
+    }
+  ],
+  "flows": {
+    "visit": {
+      "name": "预约与回访",
+      "scope": "同一工单号贯穿全过程。",
+      "steps": [
+        {
+          "node": "intake",
+          "object": "ticket",
+          "name": "受理",
+          "method": "登记并去重。",
+          "out": "一个工单号。",
+          "fail": "改约沿用原号。",
+          "refs": [
+            "guide"
+          ]
+        },
+        {
+          "node": "match",
+          "object": "slot",
+          "name": "校验时段",
+          "method": "比较同一技师当前预约。",
+          "out": "一条有效预约。",
+          "fail": "时间重叠时重新安排。",
+          "refs": [
+            "guide"
+          ]
+        },
+        {
+          "node": "check",
+          "object": "reply",
+          "name": "回访",
+          "method": "核对最后一次回访。",
+          "out": "结案或继续跟进。",
+          "fail": "没有回访记录时状态待核。",
+          "refs": [
+            "guide"
+          ]
+        }
+      ],
+      "replay": {
+        "scope": "虚构示例 · 同一张工单",
+        "kind": "教学推演",
+        "refs": [
+          "guide"
+        ],
+        "frames": [
+          {
+            "time": "08:30:00",
+            "label": "报修登记",
+            "values": {
+              "工单": "1 张",
+              "有效预约": "0 条"
+            },
+            "result": "等待排期",
+            "reason": "只知道受理记录。"
+          },
+          {
+            "time": "08:32:00",
+            "label": "已安排时段",
+            "values": {
+              "工单": "1 张",
+              "有效预约": "1 条"
+            },
+            "result": "等待上门",
+            "reason": "预约不能证明已经到场。"
+          }
+        ]
+      }
+    }
+  },
+  "rules": {
+    "clash": {
+      "label": "预约冲突",
+      "node": "match",
+      "object": "slot",
+      "note": "以 09:00 为零点。已有预约占用前 30 分钟，第二单固定用时 15 分钟。",
+      "limit": "单名技师的同一班次。暂不计通勤。",
+      "refs": [
+        "guide"
+      ],
+      "inputs": [
+        {
+          "id": "begin",
+          "label": "第二单开始偏移",
+          "unit": "分",
+          "min": 0,
+          "max": 45,
+          "value": 30
+        }
+      ],
+      "steps": [
+        {
+          "id": "end",
+          "label": "第二单结束偏移",
+          "unit": "分",
+          "expr": [
+            "+",
+            "begin",
+            15
+          ],
+          "detail": "在开始偏移上加 15 分钟。"
+        },
+        {
+          "id": "overlap",
+          "label": "重叠时长",
+          "unit": "分",
+          "expr": [
+            "max",
+            0,
+            [
+              "-",
+              [
+                "min",
+                "end",
+                30
+              ],
+              "begin"
+            ]
+          ],
+          "detail": "取两个预约较早的结束时间，减去较晚的开始时间，最少为零。"
+        }
+      ],
+      "decisions": [
+        {
+          "when": [
+            "<",
+            0,
+            "overlap"
+          ],
+          "title": "改选时段",
+          "why": "同一技师还有一张有效预约。"
+        },
+        {
+          "when": 1,
+          "title": "可以排期",
+          "why": "两个预约没有占用同一分钟。"
+        }
+      ],
+      "presets": [
+        {
+          "label": "提前 1 分钟",
+          "set": {
+            "begin": 29
+          },
+          "expect": {
+            "overlap": 1
+          },
+          "decision": 0
+        },
+        {
+          "label": "晚 5 分钟",
+          "set": {
+            "begin": 35
+          },
+          "expect": {
+            "overlap": 0
+          },
+          "decision": 1
+        }
+      ]
+    }
+  },
+  "tests": {
+    "match": {
+      "change": "修改重叠判定",
+      "keep": "改约沿用原号。",
+      "probe": "分别从第 29、30 分钟开始。",
+      "pass": "前者冲突 1 分钟，后者不冲突。",
+      "refs": [
+        "guide"
+      ]
+    }
+  },
+  "metrics": {
+    "attend": {
+      "node": "dispatch",
+      "finding": "north",
+      "read": "东区多一单，北区少一单，总体仍为 8 单。",
+      "next": "先复核北区 Q4 的到场记录。",
+      "refs": [
+        "pairs"
+      ]
+    },
+    "repair": {
+      "node": "check",
+      "read": "未结返修从 2 单降至 1 单，西区却新增 1 单。",
+      "next": "查西区最后一条回访，确认未结原因。",
+      "refs": [
+        "pairs"
+      ]
+    }
+  }
+}

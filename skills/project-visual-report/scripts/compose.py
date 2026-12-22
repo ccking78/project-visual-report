@@ -118,13 +118,15 @@ def compose(page, graph=None, css=None, js=None, dimensions=None):
     else:
         require(marker not in page, 'Missing --graph')
     validate(page,graph)
-    return page
+    from runpy import run_path
+    mount = run_path(str(Path(__file__).with_name('finish.py')))['mount']
+    return mount(page) if '</head' in page.lower() and '</body' in page.lower() else page
 
 def main():
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('page',type=Path)
     ap.add_argument('output',type=Path)
-    for key in ['graph','css','js','dimensions']:
+    for key in ['graph','css','js','dimensions','talk']:
         ap.add_argument('--'+key,type=Path)
     ap.add_argument('--force',action='store_true')
     a=ap.parse_args()
@@ -132,10 +134,14 @@ def main():
         def read(p):
             return p.read_text(encoding='utf-8-sig') if p else None
         require(a.output.suffix.lower()=='.html' and not a.output.is_symlink(), 'Use a separate .html output')
-        require(all(a.output.resolve()!=p.resolve() for p in [a.page,a.graph,a.css,a.js,a.dimensions] if p),'Output cannot overwrite inputs')
+        require(all(a.output.resolve()!=p.resolve() for p in [a.page,a.graph,a.css,a.js,a.dimensions,a.talk] if p),'Output cannot overwrite inputs')
         graph = json.loads(read(a.graph),object_pairs_hook=unique) if a.graph else None
         model=json.loads(read(a.dimensions),object_pairs_hook=unique) if a.dimensions else None
         page = compose(read(a.page),graph,read(a.css),read(a.js),model)
+        if a.talk:
+            from runpy import run_path
+            helper=run_path(str(Path(__file__).with_name('talk.py')))
+            page=helper['attach'](page,helper['read_plan'](a.talk))
         a.output.parent.mkdir(exist_ok=True,parents=True)
         with a.output.open('w' if a.force else 'x',encoding='utf-8',newline='\n') as f:
             f.write(page)
