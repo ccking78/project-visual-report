@@ -6,6 +6,8 @@
 
 **让 AI 开发的项目，不只做得出来，更能让人看懂、讲清、回查。**
 
+**如何让拥有不同时间预算的人，都能获得自己需要的信息。**
+
 面向多种 Agent 平台的开源 Skill，把项目资料、业务、技术、数据与证据组织成可离线打开的交互 HTML。既能现场汇报，也能顺着一个业务问题追查实现、试算规则和核对结果。
 
 [下载稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[直接体验 Beta 2 示范 HTML](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html)　·　[Beta 2 发布页](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
