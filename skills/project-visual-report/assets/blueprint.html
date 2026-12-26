@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="generator" content="project-visual-report 3.0.0">
+<title>@@TITLE@@</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div id="bp">
+<header class="bp-head">
+  <div class="bp-brand">@@LOGO@@<b id="brand"></b><span id="byline"></span></div>
+@@NAV@@  <div class="bp-tools">
+    <div id="devices" aria-label="设备预览" role="group"></div>
+    <div data-pv-view-slot id="native-view"></div>
+    <button id="theme" title="切换主题 (T)" type="button"></button>
+    <button id="full" type="button" title="切换全屏 (F)"></button>
+    <span data-pv-talk-slot id="speaker"></span>
+  </div>
+</header>
+<main data-pv-main>
+  <div class="bp-intro">
+    <div class="bp-summary"><div class="bp-overline"><button id="home" type="button" @@SLIDE@@ title="恢复初始场景"></button><i></i><span id="scope"></span></div>
+      <h1><span id="title1"></span><em id="title2"></em></h1>
+    </div>
+    <div class="bp-key" aria-label="图例"><span>业务目标</span><span>决策依据</span><span>数据与系统</span></div>
+  </div>
+  <div class="bp-grid">
+    <div class="bp-stage" id="board" role="region" aria-label="六层全景蓝图">
+      <svg id="wires" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <section id="story" aria-label="场景解读">
+      <div id="topics" role="tablist" aria-label="展开场景内容">
+        <button type="button" id="tab-detail" role="tab" data-tab="detail" aria-controls="detail">场景详情</button>
+        <button type="button" id="tab-why" role="tab" data-tab="why" aria-controls="detail">痛点与应对</button>
+        <button type="button" id="tab-proof" role="tab" data-tab="proof" aria-controls="detail">验证依据</button>
+      </div>
+      <div id="detail" role="tabpanel" tabindex="0"></div>
+    </section>
+    <div id="compact" hidden></div>
+  </div>
+</main>
+@@PAGES@@<footer class="bp-foot">
+  <div id="tips"></div>
+  <div class="bp-history">
+    <button id="back" type="button" title="返回刚才查看的节点 (Alt + ←)"></button>
+    <button id="restore" type="button" title="恢复初始场景 (R)"></button>
+  </div>
+  <div class="bp-arrows">
+    <button id="prev" type="button" aria-label="上一场景"></button><span id="counter"></span><button id="next" type="button" aria-label="下一场景"></button>
+  </div>
+</footer>
+</div>
+<dialog id="proof" aria-labelledby="proof-title">
+  <div class="bp-dhead"><div><div id="proof-tag"></div><h2 id="proof-title"></h2></div><button type="button" id="close" aria-label="关闭依据"></button></div>
+  <div id="proof-body"></div>
+</dialog>
+<div id="notice" role="status" class="bp-sr"></div>
+<noscript>请在启用 JavaScript 的浏览器中打开。</noscript>
+<script id="blueprint" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

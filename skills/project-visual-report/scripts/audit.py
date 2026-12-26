@@ -5,7 +5,7 @@ import json
 import sys
 from playwright.sync_api import sync_playwright
 
-SIZES=[(1440,900),(1366,768),(1024,768),(820,1180),(390,844),(320,568),(844,390)]
+SIZES=[(1920,1080),(1440,900),(1366,768),(1024,768),(820,1180),(390,844),(320,568),(844,390)]
 
 def audit(tab,path,shots):
     errors=[]
@@ -37,7 +37,7 @@ def audit(tab,path,shots):
         tab.set_viewport_size({'width':w,'height':h})
         for i,p in enumerate(pages):
             hit(i)
-            tab.wait_for_timeout(50)
+            tab.evaluate("() => new Promise(done => requestAnimationFrame(()=>done(true)))")
             pager(i)
             check(loc('h1').text_content()==p['title']+p['focus'],f'标题不符 {i+1}')
             issues=tab.evaluate("""()=> {
@@ -162,7 +162,7 @@ def audit(tab,path,shots):
                 click('#play')
                 check('继续' in loc('#play').text_content(),'暂停')
             click('#play')
-            tab.wait_for_timeout(3500)
+            loc('.step[data-step="1"][aria-pressed=true]').wait_for(state='visible',timeout=5000)
             check(loc('.step[aria-pressed=true]').get_attribute('data-step')=='1','自动播放')
             click('#hint')
             click('#close')

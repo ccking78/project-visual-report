@@ -144,7 +144,7 @@ function render(){
 function go(patch,area='focus'){
  if($('modal').open)$('modal').close();
  historyStack.push({...state,y:scrollY});state={...state,...patch,issue:patch.issue??null};
- render();if(area==='top')window.scrollTo(0,0);else if(innerWidth<=740||$(area).getBoundingClientRect().top<0||$(area).getBoundingClientRect().top>innerHeight-180)$(area).scrollIntoView({block:'start'});
+ render();if(area==='top')window.scrollTo(0,0);else if((window.ProjectViewport?.width??innerWidth)<=740||$(area).getBoundingClientRect().top<0||$(area).getBoundingClientRect().top>innerHeight-180)$(area).scrollIntoView({block:'start'});
 }
 function locate(id,tab=0,issue=null){
  const path=here().list.includes(id)?state.path:routes.findIndex(p=>p.list.includes(id));

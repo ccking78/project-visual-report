@@ -66,9 +66,10 @@ function overview(){
  return `<div class="two"><div class="panel overview"><div class="hd flex"><h2>${A.objects.length} 个对象　·　${A.links.length} 条关系</h2>${group(tag('当前对象','gold'),tag('相邻对象'))}</div><div id="maparea">${table}<svg id="lines" aria-hidden="true"></svg></div><div class="mapfoot flex">${note('点击节点查看关联。虚线标记设计中或待核。')}${el('section',1,'沿关系查看 →')}</div></div>${objDetail(selected())}</div>`
 }
 function paint(){
- const map=$('maparea'),svg=$('lines');if(!svg||innerWidth<=760)return;
+ const map=$('maparea'),svg=$('lines');if(!svg||(window.ProjectViewport?.width??innerWidth)<=760)return;
  const base=map.getBoundingClientRect(),box=id=>map.querySelector('[data-v="'+id+'"]').getBoundingClientRect();
  const id=state.obj;
+ svg.setAttribute('viewBox','0 0 '+base.width+' '+base.height);
  svg.innerHTML=join(id).map((e,i)=>{
   const a=box(e.a),b=box(e.b),down=b.top>a.top,side=Math.abs(b.top-a.top)<2,offset=side?-10:0;
   const x=a.left+a.width/2-base.left,y=(side||!down?a.top:a.bottom)-base.top;
@@ -189,7 +190,7 @@ function drawAtlas(){
  $('back').disabled=!historyStack.length;
  const v=state.page;
  $('atlas').hidden=v===1;$('business').hidden=v!==1;
- document.querySelector('.foot span').textContent=v===1?'点击连线查看依据。方向键切换步骤。':'项目拆解 v2.3　·　'+(compact?'数据专题　·　':'')+'离线浏览　·　Esc 返回上一步';
+ document.querySelector('.foot span').textContent=v===1?'点击连线查看依据。方向键切换步骤。':'项目拆解 v2.5　·　'+(compact?'数据专题　·　':'')+'离线浏览　·　Esc 返回上一步';
  if(v===1){$('atlas').innerHTML='';return false}
  const o=selected(),i=state.section;
  const top=header(3,['一张图看清<span class="teal">数据从哪里来、用在哪里</span>','从一个对象，<span class="teal">追到上下游</span>','从输入到决策，<span class="teal">每一步都能复核</span>','每项功能，<span class="teal">用到了哪些数据？</span>'][i],m.scope,group(el('find',0,'查找对象'),el('context',0,'当前 · '+E(o.name),false,'chip')));
@@ -207,7 +208,7 @@ function drawAtlas(){
 }
 
 function branchWires(){
- const g=document.querySelector('.branchGrid');if(!g||innerWidth<=760)return;
+ const g=document.querySelector('.branchGrid');if(!g||(window.ProjectViewport?.width??innerWidth)<=760)return;
  const box=g.getBoundingClientRect(),target=g.querySelector('.centerNode').getBoundingClientRect(),svg=g.querySelector('svg');
  svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
  svg.innerHTML=Array.from(g.querySelectorAll('.arm')).map(z=>{
@@ -221,6 +222,7 @@ function branchWires(){
 function initAtlas(){
  window.addEventListener('resize',branchWires);
  window.addEventListener('resize',paint);
+window.addEventListener('pv:layout',()=>{paint();branchWires()});
  document.addEventListener('input',e=>{
   if(e.target.id==='seek'){
    const s=e.target.value.toLowerCase();
@@ -232,7 +234,7 @@ function initAtlas(){
   const b=e.target.closest('[data-at]');if(!b)return;
   const {at:k,v}=b.dataset,i=Number(v),a=state;
   const table=document.querySelector('.tablewrap'),yPos=table?.scrollTop||0,xPos=table?.scrollLeft||0;
-  const detail=()=>{if(innerWidth<=900)document.querySelector('#atlas .two>.panel:last-child')?.scrollIntoView()};
+  const detail=()=>{if((window.ProjectViewport?.width??innerWidth)<=900)document.querySelector('#atlas .two>.panel:last-child')?.scrollIntoView()};
   if(k==='source')show('资料与范围',refs(v.split(',').filter(Boolean)));
   else if(k==='context')show(selected().name,objDetail(selected()));
   else if(k==='find'){

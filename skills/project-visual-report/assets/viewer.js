@@ -64,6 +64,7 @@ function curves(){
   svg.replaceChildren();
   const area=svg.getBoundingClientRect();
   if(!area.width)return;
+  svg.setAttribute('viewBox','0 0 '+area.width+' '+area.height);
   const bands=all('.band');
   const rows=bands.map(r=>Array.from(r.querySelectorAll('[aria-pressed=true]'),b=>b.getBoundingClientRect()));
   for(let i=1;i<rows.length;i++){
@@ -72,7 +73,7 @@ function curves(){
       const boxes=Array.from(r.querySelectorAll('.node'),b=>b.getBoundingClientRect());
       return Math.max(...boxes.map(b=>b.top))>=Math.min(...boxes.map(b=>b.bottom))
     };
-    if(innerWidth<=640||wrapped(bands[i-1])||wrapped(bands[i])){
+    if((window.ProjectViewport?.width??innerWidth)<=640||wrapped(bands[i-1])||wrapped(bands[i])){
       // On stacked chips draw a link between layers, away from text and unrelated chips.
       const above=bands[i-1].getBoundingClientRect(),below=bands[i].getBoundingClientRect();
       const x=area.width/2,y=above.bottom-area.y,v=below.top-area.y;
@@ -104,7 +105,7 @@ function pickNode(el){
   all('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ids.split(',').includes(scene)));
   $('aside').innerHTML=drawer();
   curves();
-  if(matchMedia('(max-width: 960px)').matches)$('aside').scrollIntoView({block:'nearest'});
+  if((window.ProjectViewport?.width??innerWidth)<=960)$('aside').scrollIntoView({block:'nearest'});
 }
 const blank=()=>`<div class="panel blank">${esc(byId(scene).name)}在本页没有对应材料。<button data-all>查看整页</button></div>`;
 function valueHTML(p){
@@ -175,7 +176,7 @@ function render(reset=true){
   drawTrail();
   all('[data-page]').forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   main.innerHTML=`<div class="heading"><div><div class="eyebrow">${num(index+1)} · ${esc(p.label)}　<span>${esc(p.caption)}</span></div><h1>${esc(p.title)}<span>${esc(p.focus)}</span></h1></div>
-    <div class="meta"><b>${esc(project.scope)}</b>${p.seconds&&!explore?`<span>约 ${p.seconds} 秒</span>`:''}${badge(p)}${refs(p)}</div></div>
+    <div class="meta"><b>${esc(project.scope)}</b>${p.seconds&&!explore&&!document.getElementById('pvt-style')?`<span>约 ${p.seconds} 秒</span>`:''}${badge(p)}${refs(p)}</div></div>
     ${renderers[p.type](p)}${p.conclusion?`<p class="conclusion">${esc(p.conclusion)}</p>`:''}`;
   if($('.map')){resize.observe($('.map'));requestAnimationFrame(curves)}
   if(p.type==='data'&&p.model)ProjectDimensions.mount($('#pvdHost'),p.model,explore?scene:null);
@@ -207,10 +208,11 @@ async function fullscreen(){
 document.addEventListener('fullscreenchange',()=>{$('#screen').textContent=document.fullscreenElement?'退出全屏':'⛶ 全屏'});
 $('#screen').hidden=!document.fullscreenEnabled;
 function device(){
-  $('#device').textContent=innerWidth<=640?'手机':innerWidth<=1100?'平板':'电脑';
+  if(!window.ProjectViewport)$('#device').textContent=innerWidth<=640?'手机':innerWidth<=1100?'平板':innerWidth>=1800?'大屏':'电脑';
   curves();
 }
 window.addEventListener('resize',device);
+window.addEventListener('pv:layout',curves);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -236,10 +238,10 @@ document.addEventListener('click',e=>{
     const r=[...new Set(current().rows.map(o=>o.role))][+d.role];
     role=role===r?'':r;render(false);
     $('[data-role="'+d.role+'"]').focus({preventScroll:true});
-    if(innerWidth<=640)$('.ledger').scrollIntoView({block:'nearest'});return;
+    if((window.ProjectViewport?.width??innerWidth)<=640)$('.ledger').scrollIntoView({block:'nearest'});return;
   }
   if('case'in d){stop();example=+d.case;step=0;render(false);$('[data-case="'+example+'"]').focus({preventScroll:true});return}
-  if('step'in d){stop();step=+d.step;highlight();if(innerWidth<=640)$('.traceDetail').scrollIntoView({block:'nearest'})}
+  if('step'in d){stop();step=+d.step;highlight();if((window.ProjectViewport?.width??innerWidth)<=640)$('.traceDetail').scrollIntoView({block:'nearest'})}
 });
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||$('dialog').open)return;

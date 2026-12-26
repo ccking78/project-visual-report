@@ -131,7 +131,9 @@ def html(data, delta):
     theme=(ASSETS/'theme.css').read_text(encoding='utf-8').split('*{box-sizing:',1)[0]
     require('--teal:' in theme and 'data-theme=light' in theme,'Theme not found')
     payload=json.dumps({'map':data,'diff':delta},ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    return template.replace('/*THEME*/',theme).replace('<!--PROJECT-->',payload)
+    from runpy import run_path
+    mount = run_path(str(Path(__file__).with_name('finish.py')))['mount']
+    return mount(template.replace('/*THEME*/',theme).replace('<!--PROJECT-->',payload))
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

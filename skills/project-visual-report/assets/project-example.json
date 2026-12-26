@@ -1,0 +1,698 @@
+{
+  "version": "3.0",
+  "blueprint": {
+    "brand": "栖岸维修",
+    "byline": "虚构教学案例",
+    "default": "assign",
+    "layers": [
+      {
+        "kind": "goal",
+        "name": "服务目标",
+        "hint": "虚拟样例",
+        "nodes": [
+          {
+            "id": "reach",
+            "label": "按时响应",
+            "note": "跟踪每张报修单首次被接手的时间。",
+            "value": "9/10",
+            "unit": "单",
+            "source": "sample"
+          },
+          {
+            "id": "visit",
+            "label": "如约上门",
+            "note": "预约承诺仅在确认后生效。",
+            "value": "{{attend.numB}}/{{attend.denB}}",
+            "unit": "单",
+            "source": "sample"
+          },
+          {
+            "id": "reopen",
+            "label": "返修未结",
+            "note": "验收不通过的申请须继续跟进。",
+            "value": "{{repair.right}}",
+            "unit": "单",
+            "source": "sample"
+          }
+        ]
+      },
+      {
+        "kind": "scene",
+        "name": "处理场景",
+        "hint": "选择查看",
+        "nodes": [
+          {
+            "id": "take",
+            "label": "登记报修",
+            "note": "先记录报修人描述，再核对服务区域。",
+            "tag": "前台",
+            "icon": "inbox"
+          },
+          {
+            "id": "assign",
+            "label": "匹配技师",
+            "note": "找出满足时段及技能要求的值班人员。",
+            "tag": "调度",
+            "icon": "users"
+          },
+          {
+            "id": "accept",
+            "label": "回访验收",
+            "note": "回访处理完成的订单，必要时安排返修。",
+            "tag": "客服",
+            "icon": "check"
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "name": "判断依据",
+        "hint": "按岗判断",
+        "nodes": [
+          {
+            "id": "urgent",
+            "label": "优先级",
+            "note": "按风险和服务时间确认响应顺序。"
+          },
+          {
+            "id": "skill",
+            "label": "技能与档期",
+            "note": "要求技师具备维修资格且可按时到场。"
+          },
+          {
+            "id": "confirm",
+            "label": "用户验收",
+            "note": "只有申请人确认后才可关闭。"
+          }
+        ],
+        "groups": [
+          "分级",
+          "派工",
+          "验收"
+        ]
+      },
+      {
+        "kind": "data",
+        "name": "数据对象",
+        "hint": "关联工单",
+        "nodes": [
+          {
+            "id": "ticket",
+            "label": "报修单",
+            "note": "每张工单有独立编号。"
+          },
+          {
+            "id": "roster",
+            "label": "班次表",
+            "note": "每名技师的可用时段。"
+          },
+          {
+            "id": "reply",
+            "label": "回访记录",
+            "note": "保留验收回执与失败原因。"
+          }
+        ]
+      },
+      {
+        "kind": "system",
+        "name": "业务系统",
+        "hint": "演示环境",
+        "nodes": [
+          {
+            "id": "intake",
+            "label": "受理台",
+            "note": "受理后返回工单号。"
+          },
+          {
+            "id": "dispatch",
+            "label": "派工台",
+            "note": "更新当班技师分配。"
+          },
+          {
+            "id": "return",
+            "label": "回访台",
+            "note": "回写用户确认结果。"
+          }
+        ]
+      },
+      {
+        "kind": "guard",
+        "name": "基础保障",
+        "hint": "授权与留痕",
+        "nodes": [
+          {
+            "id": "role",
+            "label": "岗位授权",
+            "note": "限制所见资料。"
+          },
+          {
+            "id": "check",
+            "label": "重复检查",
+            "note": "同一时段只安排一次。"
+          },
+          {
+            "id": "log",
+            "label": "操作记录",
+            "note": "按工单保留验收轨迹。"
+          }
+        ]
+      }
+    ],
+    "scenes": {
+      "take": {
+        "question": "哪张工单需要先接？",
+        "role": "前台",
+        "problem": "集中报修时，紧急工单容易被淹没。",
+        "answer": "先核对工单的风险等级，再派给值班人员。",
+        "steps": [
+          [
+            "登记",
+            "生成报修单，记下时间。"
+          ],
+          [
+            "分级",
+            "急单加急，剩余按时间排队。"
+          ]
+        ],
+        "boundary": "仅演示流程，所有数字均为虚构。",
+        "outcome": "10 单中 9 单按时响应。",
+        "evidence": [
+          "sample"
+        ],
+        "edges": [
+          [
+            "reach",
+            "take",
+            "首次接单时间用于判断响应。"
+          ],
+          [
+            "take",
+            "urgent",
+            "登记时明确紧急程度。"
+          ],
+          [
+            "urgent",
+            "ticket",
+            "从工单读取风险说明。"
+          ],
+          [
+            "ticket",
+            "intake",
+            "受理台创建工单。"
+          ],
+          [
+            "intake",
+            "role",
+            "岗位限定可见工单。"
+          ]
+        ]
+      },
+      "assign": {
+        "question": "谁能按约到场？",
+        "role": "调度",
+        "problem": "重复安排会造成爽约。",
+        "answer": "优先筛选有资质、时间不冲突的技师。",
+        "steps": [
+          [
+            "找人",
+            "按技能过滤可用技师。"
+          ],
+          [
+            "定时",
+            "核对时段，确认派工。"
+          ]
+        ],
+        "boundary": "仅演示流程，所有数字均为虚构。",
+        "outcome": "10 单中 8 单按时到场。",
+        "evidence": [
+          "sample"
+        ],
+        "edges": [
+          [
+            "visit",
+            "assign",
+            "派工时要保留预约时段。"
+          ],
+          [
+            "assign",
+            "skill",
+            "派工须先核对技能和时段。"
+          ],
+          [
+            "skill",
+            "roster",
+            "可用时段由班次决定。"
+          ],
+          [
+            "roster",
+            "dispatch",
+            "派工台读取排班信息。"
+          ],
+          [
+            "dispatch",
+            "check",
+            "派工前复核冲突。"
+          ],
+          [
+            "skill",
+            "ticket",
+            "从报修单读取服务项目。"
+          ],
+          [
+            "ticket",
+            "dispatch",
+            "派工台核对工单的预约时间。"
+          ]
+        ]
+      },
+      "accept": {
+        "question": "完工就能关单吗？",
+        "role": "客服",
+        "problem": "技师标记完工时，故障可能还没有真正消除。",
+        "answer": "回访确认后再关闭，不通过则返修。",
+        "steps": [
+          [
+            "回访",
+            "请用户确认维修效果。"
+          ],
+          [
+            "记录",
+            "写入验收结果，未通过的保留。"
+          ]
+        ],
+        "boundary": "仅演示流程，所有数字均为虚构。",
+        "outcome": "1 单需继续跟进。",
+        "evidence": [
+          "sample"
+        ],
+        "edges": [
+          [
+            "reopen",
+            "accept",
+            "未解决的工单进入返修。"
+          ],
+          [
+            "accept",
+            "confirm",
+            "以用户确认为准。"
+          ],
+          [
+            "confirm",
+            "reply",
+            "验收结论写入回访记录。"
+          ],
+          [
+            "reply",
+            "return",
+            "回访台负责查询及记录。"
+          ],
+          [
+            "return",
+            "log",
+            "保留回访结果的变更轨迹。"
+          ]
+        ]
+      }
+    },
+    "evidence": {
+      "sample": {
+        "title": "工单口径",
+        "scope": "同一组 10 单 · 虚构",
+        "claim": "9 单按时响应，8 单按约到场，1 单需要返修。",
+        "limit": "三个指标可以来自同一张工单，不可直接相加。",
+        "source": "本页自带的教学样例"
+      }
+    }
+  },
+  "pages": [
+    {
+      "type": "blueprint",
+      "label": "全景蓝图",
+      "title": [
+        "一张报修单，",
+        "如何走到验收？"
+      ],
+      "scope": "模拟样例 · 10 张工单"
+    },
+    {
+      "type": "architecture",
+      "label": "技术架构",
+      "title": [
+        "一次上门，",
+        "怎样避免重复派工？"
+      ],
+      "scope": "维修服务 · 虚构示例"
+    },
+    {
+      "type": "data",
+      "label": "数据维度与分析",
+      "title": [
+        "从工单到回访，",
+        "哪一步会重复计数？"
+      ],
+      "scope": "维修服务 · 虚构示例"
+    }
+  ],
+  "objects": {
+    "ticket": {
+      "label": "报修工单",
+      "group": "受理",
+      "grain": "一张报修工单",
+      "key": "工单号",
+      "fields": "区域、项目、受理时点",
+      "source": "受理台",
+      "update": "登记时",
+      "access": "受理员、调度",
+      "note": "首次登记后生成工单号，后续改约保留原号。",
+      "quality": "改约不能增加受理量。"
+    },
+    "slot": {
+      "label": "上门预约",
+      "group": "履约",
+      "grain": "一次预约",
+      "key": "工单号、预约序号",
+      "fields": "技师、时段、有效状态",
+      "source": "派工台",
+      "update": "派工或改约时",
+      "access": "调度、当班技师",
+      "note": "同一张工单可以改约，只有当前预约生效。",
+      "quality": "按工单取唯一有效预约。"
+    },
+    "reply": {
+      "label": "回访记录",
+      "group": "验收",
+      "grain": "一次回访",
+      "key": "工单号、回访序号",
+      "fields": "回访结果、是否需返修",
+      "source": "回访台",
+      "update": "回访时",
+      "access": "回访员",
+      "note": "回访未通过时须继续跟进。",
+      "quality": "按最后一次回访判定是否结案。"
+    }
+  },
+  "joins": [
+    {
+      "a": "ticket",
+      "b": "slot",
+      "ratio": "1:N",
+      "status": "虚构示例",
+      "on": "以工单号关联申请与预约",
+      "check": "改约保留历史，统计前先筛选有效版本。"
+    },
+    {
+      "a": "ticket",
+      "b": "reply",
+      "ratio": "1:N",
+      "status": "虚构示例",
+      "on": "用工单号关联回访记录",
+      "check": "按工单去重，多次回访只算一张申请。"
+    }
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "接入层",
+        "hint": "核对来源",
+        "ids": [
+          "request",
+          "calendar",
+          "review"
+        ]
+      },
+      {
+        "name": "规则层",
+        "hint": "确定下一步",
+        "ids": [
+          "triage",
+          "conflict",
+          "finish"
+        ]
+      }
+    ],
+    "modules": {
+      "request": {
+        "label": "受理登记",
+        "hint": "保存首次申请",
+        "summary": "保留报修时间，使响应时限可核对。",
+        "source": "示例 · 受理台",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "take",
+          "intake",
+          "ticket"
+        ],
+        "objects": [
+          "ticket"
+        ]
+      },
+      "calendar": {
+        "label": "读取班次",
+        "hint": "查可约时段",
+        "summary": "按所需技能圈定候选技师，再核对可约时段。",
+        "source": "示例 · 派工台",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "assign",
+          "roster",
+          "dispatch"
+        ],
+        "objects": [
+          "slot",
+          "ticket"
+        ]
+      },
+      "review": {
+        "label": "读取回访",
+        "hint": "取最近一次",
+        "summary": "只读本单已有记录，核对最近回访结果。",
+        "source": "示例 · 回访台",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "accept",
+          "reply",
+          "return"
+        ],
+        "objects": [
+          "reply",
+          "ticket"
+        ]
+      },
+      "triage": {
+        "label": "定优先级",
+        "hint": "核对接手时限",
+        "summary": "识别紧急程度，记录首次受理时间。",
+        "source": "示例 · 优先级规则",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "urgent",
+          "role",
+          "reach"
+        ],
+        "objects": [
+          "ticket"
+        ]
+      },
+      "conflict": {
+        "label": "预约校验",
+        "hint": "检查时间冲突",
+        "summary": "同一技师不能在同一时段接下第二个预约。",
+        "source": "示例 · 班次规则",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "skill",
+          "check",
+          "visit"
+        ],
+        "objects": [
+          "slot",
+          "ticket"
+        ]
+      },
+      "finish": {
+        "label": "结案判断",
+        "hint": "保留返修单",
+        "summary": "未验收通过的工单继续跟踪。",
+        "source": "示例 · 回访规则",
+        "status": "虚构示例",
+        "proof": "sample",
+        "nodes": [
+          "confirm",
+          "log",
+          "reopen"
+        ],
+        "objects": [
+          "reply"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "a": "request",
+        "b": "triage",
+        "kind": "读取",
+        "reason": "核对接手时限"
+      },
+      {
+        "a": "calendar",
+        "b": "conflict",
+        "kind": "读取",
+        "reason": "检查时间冲突"
+      },
+      {
+        "a": "review",
+        "b": "finish",
+        "kind": "读取",
+        "reason": "保留返修单"
+      }
+    ],
+    "starts": {
+      "take": [
+        "request",
+        "triage"
+      ],
+      "assign": [
+        "calendar",
+        "conflict"
+      ],
+      "accept": [
+        "review",
+        "finish"
+      ]
+    }
+  },
+  "analysis": {
+    "scope": "虚构样例 · 4 对分组",
+    "source": "内嵌教学数据",
+    "limit": "仅演示汇总，无法推断效果",
+    "key": "pair",
+    "arm": "arm",
+    "sides": [
+      "原流程",
+      "新流程"
+    ],
+    "equal": [
+      "total"
+    ],
+    "publishPairs": true,
+    "dimensions": [
+      {
+        "id": "zone",
+        "label": "片区",
+        "object": "ticket",
+        "field": "zone"
+      },
+      {
+        "id": "amount",
+        "label": "报修量",
+        "object": "ticket",
+        "field": "total",
+        "bands": [
+          3
+        ],
+        "values": [
+          "1–2 单",
+          "3 单以上"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "attend",
+        "goal": "visit",
+        "label": "如约上门率",
+        "object": "slot",
+        "num": "visit",
+        "den": "total",
+        "op": "rate",
+        "unit": "%",
+        "digits": 2,
+        "better": "up",
+        "rule": "如约上门单 ÷ 受理单"
+      },
+      {
+        "id": "repair",
+        "goal": "reopen",
+        "label": "返修未结",
+        "object": "reply",
+        "num": "again",
+        "op": "sum",
+        "unit": "单",
+        "digits": 0,
+        "better": "down",
+        "rule": "各组最后仍需返修的工单合计"
+      }
+    ],
+    "rows": [
+      {
+        "pair": "Q1",
+        "zone": "东区",
+        "total": 4,
+        "arm": "原流程",
+        "visit": 2,
+        "again": 1
+      },
+      {
+        "pair": "Q1",
+        "zone": "东区",
+        "total": 4,
+        "arm": "新流程",
+        "visit": 3,
+        "again": 0
+      },
+      {
+        "pair": "Q2",
+        "zone": "东区",
+        "total": 2,
+        "arm": "原流程",
+        "visit": 2,
+        "again": 0
+      },
+      {
+        "pair": "Q2",
+        "zone": "东区",
+        "total": 2,
+        "arm": "新流程",
+        "visit": 2,
+        "again": 0
+      },
+      {
+        "pair": "Q3",
+        "zone": "西区",
+        "total": 1,
+        "arm": "原流程",
+        "visit": 1,
+        "again": 0
+      },
+      {
+        "pair": "Q3",
+        "zone": "西区",
+        "total": 1,
+        "arm": "新流程",
+        "visit": 1,
+        "again": 1
+      },
+      {
+        "pair": "Q4",
+        "zone": "北区",
+        "total": 3,
+        "arm": "原流程",
+        "visit": 3,
+        "again": 1
+      },
+      {
+        "pair": "Q4",
+        "zone": "北区",
+        "total": 3,
+        "arm": "新流程",
+        "visit": 2,
+        "again": 0
+      }
+    ]
+  }
+}

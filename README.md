@@ -2,186 +2,163 @@
 
 # Project Visual Report
 
-### 一个项目，两种视角，每项结论有据可查。
+**同一个项目，一分钟看结论，三分钟讲清过程，接手时还能逐项查证。**
 
-**让 AI 开发的项目，不只做得出来，更能让人看懂、讲清、回查。**
+PVR 是一个开源 Agent Skill。它把项目文档、代码和数据整理成可交互的单文件 HTML。<br>
+用**汇报模式**按时间讲解，用**项目拆解模式**追到规则、样本和依据。收件人用浏览器就能离线查看。
 
-**如何让拥有不同时间预算的人，都能获得自己需要的信息。**
-
-面向多种 Agent 平台的开源 Skill，把项目资料、业务、技术、数据与证据组织成可离线打开的交互 HTML。既能现场汇报，也能顺着一个业务问题追查实现、试算规则和核对结果。
-
-[下载稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)　·　[直接体验 Beta 2 示范 HTML](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html)　·　[Beta 2 发布页](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)　·　[快速开始](#快速开始)　·　[MIT License](LICENSE)
+**[下载 v3.0.0 安装包][install]** · [先看一分钟简报][brief] · [直接体验七视图][explore] · [快速开始](#快速开始) · [English](#english)
 
 </div>
 
-![饭点到项目交互汇报和数据专题拆解的实际操作演示。](docs/project-tour.gif)
+## 用同一个项目试一试
 
-<div align="center">
+维修团队换了派单流程，**如约上门率仍是 80%，各片区的表现也一样吗？**
 
-**实际项目展示（稳定版）：饭点到 · AI 备餐智能体**<br>
-从备餐业务全景，到角色、技术架构，再到数据对象的关系与用途。
+下面三份作品共用一份[虚构的维修档案](skills/project-visual-report/assets/project-example.json)，由 v3.0.0 生成。任选一份下载，双击 HTML 即可打开，无需安装 Skill。
 
-</div>
-
-## v3.0 Beta 2：让项目拆解真正可交互
-
-从“看懂项目”进一步走向“查证项目”。同一份项目档案可供交互汇报与七页项目拆解复用。
-
-| 想弄清什么？ | Beta 2 能做什么 |
-| --- | --- |
-| 一个业务判断从哪里来？ | 全景蓝图 → 场景拆解 → 技术架构，逐步查到实现依据。 |
-| 数据如何流动、如何支持功能？ | 数据维度与时点回放，区分当时已知与后来出现的信息。 |
-| 改一个条件会发生什么？ | 规则推演，更改输入、观察计算和决策变化。 |
-| 哪些样本不符合总体结论？ | 多维交叉分析、指标复算与反例回查。 |
-| 哪些功能还有问题或证据缺口？ | 进度诊断、问题复核、改动影响与版本对照。 |
-
-汇报模式同时支持不同篇幅、分段时间预算与演讲辅助。两种模式皆支持手机、平板、电脑和大屏布局切换，以及深浅主题。
-
-**[下载 Beta 2 安装包](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/project-visual-report.zip)** · [完整发布说明与验收](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2) · [Beta 2 源码](https://github.com/ccking78/project-visual-report/tree/v3.0.0-beta.2)
-
-本次预发布已通过 50 项单元测试及两份虚构案例的 1,199 项离线浏览器断言；实体移动设备、豆包与 DeepSeek Harness 尚未重新实测。原有动图、截图与四份旧示范属于稳定版，另有以下专为 Beta 2 制作的新模范示例。
-
-### 无需安装：饭点到 · Beta 2 模范示例
-
-**[直接下载七页交互 HTML](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html)**，双击即可离线打开。
-
-- 5 层技术架构、23 个概念技术模块、25 条依赖。
-- 6 类、18 个数据对象、23 条关联、39 项数据用途；3 条流转路径。
-- 推荐查看第 3 页「技术架构」、第 4 页「数据维度」，以及第 5 页「规则推演」中的「提前 1 秒」。
-
-公开教学示范的技术关系、规则和数据均为独立虚构，非饭点到实际实现或经营结果。新增示例通过 579 项离线浏览器断言。
-
-## 不只是生成一份好看的报告
-
-代码写完后，团队还要接手，评审还要理解，结论还要经得起追问。
-
-**Project Visual Report** 让 AI Agent 从项目材料出发，完成三个环节：
-
-| 01　读懂 | 02　串联 | 03　表达 |
+| 你有多少时间 | 打开哪一份 | 可以做什么 |
 | --- | --- | --- |
-| 梳理业务场景、目标与约束 | 将功能、代码、数据和依据建立关系 | 生成可点击探索、可现场讲解的交互成果 |
-| 接手不再只靠翻文档 | 结论可回查，不中断证据链 | 面向团队和评审使用同一套项目知识 |
-
-在材料缺失时明确标注证据缺口，不补造数据。它既不是单纯的幻灯片编辑器，也不是替代业务分析的万能工具。
-
-## 同一个饭点到，两种使用模式
-
-### 01　项目拆解 · 从业务问题追到实现
-
-**如果我刚接手一家快餐门店的备餐智能体，怎样快速理解它的工作方式？**
-
-以“饭点到”的项目档案为基础，探索订单、餐品分件、库存、制作批次、执行回执之间的关系，再回查这些数据分别支持哪些功能。
-
-![饭点到项目拆解：数据全景，展示业务对象之间的关系。](docs/fandiandao-atlas.png)
-
-- 七模块拆解：全景蓝图、场景拆解、技术架构、数据维度、规则推演、数据分析、进度与诊断。
-- 四视图数据专题：全景、关系、流转、应用。
-- 支持沿对象、规则及证据逐层核对；按已核验样本比较指标及分组，回查计算口径。
-
-### 02　交互汇报 · 从项目成果讲出故事
-
-**未来十分钟，后厨应该提前备什么、何时开工、由谁完成？**
-
-用饭点到的五页交互汇报，从端到端业务全景切入，沿着门店角色、技术能力和业务闭环讲清一条备餐决策。不仅能顺序讲解，还能点击想了解的对象及场景。
-
-![饭点到五页交互汇报实际成果：从业务目标、场景、决策依据到数据与系统。](docs/fandiandao-report.png)
-
-- 角色与场景联动：让不同听众找到与自己相关的功能。
-- 层次化架构与闭环展示：让评审看清实现逻辑。
-- 可回查数据、依据与验证边界，避免把设计或模拟结果当成真实运营结论。
-
-> 展示来自饭点到开发与评审材料中的模拟环境成果，不代表真实营业绩效。项目原始文件、营业数据和协作资料不随本 Skill 发布。
-
-## 快速开始
-
-**1. 选择版本并安装。** [稳定版 v2.4.0](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/project-visual-report.zip)适用于日常使用；[Beta 2](https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/project-visual-report.zip)适用于试用重构功能，建议在独立目录体验。保留完整的 `project-visual-report/` 目录。下表为稳定版的宿主安装与实测范围：
-
-| 平台 | 安装与调用 | 验证范围 |
-| --- | --- | --- |
-| Codex | `.agents/skills/` 或已配置的技能目录；`$project-visual-report` | 原有版本及本版样例回归 |
-| DeepSeek Harness | `.agents/skills/` 或 `~/.dsh/skills/`；`/project-visual-report` | 0.3.0-rc.2 本机原生插件隔离加载和内置 Python 构建；浏览器另在独立环境检查 |
-| Claude Code | `.claude/skills/` 或 `~/.claude/skills/`；`/project-visual-report` | 安装说明，客户端待实测 |
-| Claude 网页／桌面 | 在技能管理中导入 ZIP，需开放技能及代码执行 | 安装说明，客户端待实测 |
-| 豆包工作电脑版 | 如有「技能 → 添加 → 上传技能」入口，按客户端提示导入 | 安装说明，客户端待实测 |
-
-[跨平台使用与验收](skills/project-visual-report/references/portability.md)包含环境降级方式和本地自检。未进行在线模型自主生成对比，也未完成所有客户端的端到端实测。
-
-**2. 输入任务。** 选择一种模式，把提示词交给已安装该 Skill 的 Agent（下方以 Codex 的调用语法为例）。
-
-| 项目拆解 | 交互汇报 |
-| --- | --- |
-| 使用 `$project-visual-report`，阅读本项目中已授权的文档和源码，拆解业务、技术架构、数据关系和规则；生成可离线探索的 HTML，并区分已实现、验证与待核。 | 使用 `$project-visual-report`，面向评审制作交互汇报。先明确目标和证据边界，参考我认可的原稿，组织场景、指标和闭环；交付单文件 HTML、口播稿及点击提示。 |
-
-**3. 打开结果并验收。** 直接在浏览器打开 HTML，逐一核对交互、引用与数据，确认对外分享范围。
-
-想先试用而不提供自己的项目？安装包之外，仍备有独立的公开入门文件： [七模块拆解](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-review.html) · [数据专题](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-data.html) · [完整汇报](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/campus-lighting.html) · [数据对照](https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/repair-dimensions.html)。
+| 1 分钟听结论 | [两页简报][brief] | 选「匹配技师」，看 10 张工单中有几张按时到场，谁负责确认。 |
+| 3 分钟做评审 | [五页汇报][demo] | 从接单讲到验收。打开演讲助手，在三分钟演示和一分钟说明之间切换。 |
+| 需要接手或复核 | [七视图拆解][explore] | 在「规则推演」点「提前 1 分钟」，再到「数据分析」选北区，回查退步的配对样本。 |
 
 <details>
-<summary><strong>开发者：从源码复现与检查交互</strong></summary>
+<summary><strong>展开核对结果</strong></summary>
 
-构建使用 Python 标准库，默认不会覆盖已有输出。首次迁移可在技能目录下运行自检；浏览器测试另需 Playwright 和 Chrome/Chromium，输出目录需尚不存在：
+两套流程都是 10 单中有 8 单如约上门。东区多了 1 单，北区少了 1 单，西区持平。北区样本 Q4 从 3/3 降到 2/3。要解释原因，还需要预约变更与实际到场记录。
 
-```sh
-python -B -X utf8 scripts/portable.py
-python -B -X utf8 scripts/portable.py --samples ../pvr-samples
-python -B -X utf8 scripts/portable.py --samples ../pvr-ui --ui
-```
-
-仅 `ui: passed` 表示三份内置样例的九组浏览器检查全部通过。
-
-项目拆解与独立数据页（在 `skills/project-visual-report` 内运行）：
-
-```sh
-python -I -B -X utf8 scripts/data_atlas.py assets/map-example.json assets/atlas-example.json --html review.html
-python -I -B -X utf8 scripts/data_atlas.py assets/map-example.json assets/atlas-example.json --data-only --html data.html
-```
-
-自定义交互汇报（仓库根目录）：用 `<!--pv:dimensions-->` 标记数据视图位置；可替换[版面](examples/repair/layout.html)、[数据模型](examples/repair/model.json)与[验收步骤](examples/repair/plan.json)。
-
-```sh
-python -B -X utf8 skills/project-visual-report/scripts/compose.py examples/repair/layout.html repair.html --dimensions examples/repair/model.json
-```
-
-兼容旧版 JSON（仓库根目录）：用[校园示例数据](skills/project-visual-report/assets/example.json)复现五页汇报；可追加 `--notes talk.md` 导出口播与操作提示。
-
-```sh
-python -B -X utf8 skills/project-visual-report/scripts/build.py skills/project-visual-report/assets/example.json campus.html
-```
-
-独立 Python 环境中安装 Playwright 和 Chromium；测试时使用新的截图目录。
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-python -B -X utf8 skills/project-visual-report/scripts/check_report.py repair.html examples/repair/plan.json qa-repair
-python -B -X utf8 skills/project-visual-report/scripts/audit.py campus.html --shots qa-campus
-```
-
-可用 `--browser` 指定本机 Chrome 路径。发布自己的作品前，请查看各端截图、核对实际数据，并按需要在真机上验证。
+「提前 1 分钟」会让同一技师的两张预约重叠 1 分钟，建议从「可以排期」变为「改选时段」。这是独立的规则试算，不能据此推断北区退步的原因。
 
 </details>
 
-## 技术文档
+## 两种模式怎么选
 
-| 主题 | 文档 |
+**汇报模式**适合答辩、项目评审和客户演示。可以从同一批材料生成不同篇幅，也可以在一份完整汇报里切换讲解路线。前者决定接收者能看到哪些内容，后者只改变现场顺序和时间预算。演讲助手提供分段计时、提词与复盘。
+
+**项目拆解模式**适合学习实现、团队交接和排查问题。七个视图可以沿同一场景来回查看。
+
+| 想弄清的问题 | 从哪里看 |
 | --- | --- |
-| 跨平台安装与自检 | [跨平台使用与验收](skills/project-visual-report/references/portability.md) |
-| 理解和拆解项目 | [业务拆解方法](skills/project-visual-report/references/method.md) · [项目拆解](skills/project-visual-report/references/decompose.md) · [项目档案](skills/project-visual-report/references/project-map.md) |
-| 数据与证据 | [数据关系与经营对照](skills/project-visual-report/references/dimensions.md) · [数据档案](skills/project-visual-report/references/atlas.md) |
-| 交互汇报 | [学习参考作品](skills/project-visual-report/references/presentation.md) · [制作与验收](skills/project-visual-report/references/production.md) · [兼容构建说明](skills/project-visual-report/references/build.md) |
+| 谁在什么条件下做了哪个决定？ | 全景蓝图、场景拆解 |
+| 哪些模块协作？当时能看到哪些数据？ | 技术架构、数据维度 |
+| 改一个条件，哪一步先改变？ | 规则推演 |
+| 指标怎么算？有没有相反的例子？ | 数据分析 |
+| 哪些结论有依据？还缺什么验证？ | 进度诊断 |
 
-## 使用边界
+两种模式都支持深浅主题、窗口自适应，以及手机、平板、电脑和大屏布局。只需要全景或少数页面时，可以单独生成[全景蓝图](skills/project-visual-report/references/blueprint.md)或[联动页面](skills/project-visual-report/references/project-engine.md)。
 
-- 汇报中的“已实现”“已验证”“模拟验证”“设计中”“待核”不可混用。
-- HTML 导出会内嵌数据；保留证据边界，只使用获准公开的材料。
-- 真实项目的结论须基于经核验的输入，公开入门案例为虚构教学材料；饭点到展示为已公开的模拟环境成果，不代表真实运营绩效。
+### 看一个更复杂的例子
 
-## 版本演进
+[下载饭点到交互示范][food]，在「技术架构」选择一个模块，沿着「数据维度」查到它使用的对象，再到「规则推演」试试「提前 1 秒」。该公开教学示范来自 Beta 2，技术关系和数据为虚构示例。
 
-- **[v3.0.0-beta.2（预发布）](https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2)**：重构项目拆解七视图，支持跨页联动、规则实时推演、多维分析和进度诊断；汇报增加讲解路线与演讲辅助。保留 v2.4.0 为最新稳定版。
-- **[v2.4.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.4.0)**：新增跨宿主安装说明、离线能力自检、三份样例构建与九组交互检查；两种模式的功能、样式及原有生成器保持不变。
-- **[v2.3.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.3.0)**：包含 v2.2 项目档案、路径依据及诊断影响分析；新增独立数据维度和数据分析、四视图、对象联动、时点回放与指标反查，保留原汇报模式。
-- **[v2.1.0](https://github.com/ccking78/project-visual-report/releases/tag/v2.1.0)**：数据关系、经营对照和交互验收。[原维修示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/repair-dimensions.html) · [原五页示例](https://github.com/ccking78/project-visual-report/releases/download/v2.1.0/campus-lighting.html)
-- **[v1.0.0](https://github.com/ccking78/project-visual-report/releases/tag/v1.0.0)**：初版项目可视化与交互汇报。
+[![饭点到的公开演示，从业务全景切换到技术架构、数据关系和功能用途](docs/project-tour.gif)][food]
+
+<details>
+<summary>查看饭点到的汇报和数据关系大图</summary>
+
+![饭点到汇报中的业务目标、场景、决策、数据和系统](docs/fandiandao-report.png)
+
+![饭点到拆解中的数据对象及关系](docs/fandiandao-atlas.png)
+
+</details>
+
+动图和截图沿用早期版本已公开的模拟环境作品，展示交互方式。实际经营数据与项目源码不随 Skill 分发。
+
+## 快速开始
+
+### 在 Agent 里使用
+
+下载 [`project-visual-report.zip`][install]。如果宿主支持导入技能 ZIP，按提示导入。手动安装时，把解压出的整个 `project-visual-report/` 放入宿主技能目录，确保其中直接包含 `SKILL.md`。升级前先备份旧版本，只保留一份生效的同名技能。
+
+| 宿主 | 安装位置或入口 | 调用方式 |
+| --- | --- | --- |
+| Codex | 项目下的 `.agents/skills/` 或已配置的技能目录 | `$project-visual-report` |
+| DeepSeek Harness | `.agents/skills/` 或 `~/.dsh/skills/` | `/project-visual-report` |
+| Claude Code | `.claude/skills/` 或 `~/.claude/skills/` | `/project-visual-report` |
+| Claude 网页或桌面、豆包工作电脑版 | 如客户端提供技能导入入口，按其提示加载 | 在任务中选用已启用的技能 |
+
+宿主需要能读取获准使用的项目资料并创建文件。不同客户端的原生加载和执行权限有差异，参见[跨平台说明与自检](skills/project-visual-report/references/portability.md)。上表提供安装指引，本版未逐一实测第三方客户端。
+
+**给评审做一场汇报**
+
+```text
+用 project-visual-report 的汇报模式，基于我提供的资料做一份 5 分钟交互汇报。
+听众是第一次接触项目的评审，留 1 分钟答疑。用一笔业务讲清问题、关键决定和结果，
+保留一个反例和证据入口。交付单文件 HTML，附演讲计时和操作提示。
+```
+
+**接手一个已有项目**
+
+```text
+用 project-visual-report 的项目拆解模式，阅读我授权的文档、源码和样例表。
+选一个会改变结果的业务判断，走通正常路径和例外路径，交付七视图离线 HTML。
+让我能修改输入、回查样本，区分已实现、已验证和待核的部分。
+```
+
+> 分享前请核对披露范围。单文件内的提词、数据、源码定位和依据都能被收件人读取。缩短讲解路线不会移除原有内容。
+
+### 用 Python 复现首页示例
+
+解压安装包，进入包含 `SKILL.md` 的目录。也可以从仓库进入 `skills/project-visual-report/`。使用 Python 3.9 或更新版本，构建只需标准库。选择尚不存在的输出路径。
+
+```sh
+python -I -B -X utf8 scripts/report.py assets/report-example.json ../talks --base assets/project-example.json --all
+python -I -B -X utf8 scripts/explore.py assets/explore-example.json ../review.html --base assets/project-example.json
+```
+
+打开 `../talks/brief.html`、`../talks/demo.html` 或 `../review.html`。换成自己的项目时，先整理[基础档案](skills/project-visual-report/references/project-engine.md)，再按需编写[汇报方案](skills/project-visual-report/references/report-engine.md)或[拆解方案](skills/project-visual-report/references/explore-engine.md)。
+
+<details>
+<summary><strong>同一项目再次交付时，怎样只更新变动的篇幅？</strong></summary>
+
+```sh
+python -I -B -X utf8 scripts/update.py report assets/report-example.json ../first --base assets/project-example.json --all
+python -I -B -X utf8 scripts/update.py report assets/report-example.json ../next --base assets/project-example.json --all --reuse ../first
+```
+
+两次输入相同，第二次会复用两份 HTML。把讲稿复制到工作区后，只改 `editions.demo.routes[0].name`，用新讲稿和新输出目录再次复用 `../first`，只会重建五页版。共享数据变化时会重新核对受影响的篇幅。只复用自己信任的本地结果，索引 `pvr-state.json` 留在本地。详见[增量构建](skills/project-visual-report/references/update.md)。
+
+</details>
+
+<details>
+<summary><strong>安装检查、浏览器验收与旧版兼容</strong></summary>
+
+在解压后的技能目录运行第一条命令，检查发行包是否完整。第二条命令生成 7 个样例并在 4 种窗口尺寸下检查交互，另需 Python Playwright 和 Chrome 或 Chromium。
+
+```sh
+python -I -B -X utf8 scripts/portable.py --distribution
+python -I -B -X utf8 scripts/portable.py --samples ../pvr-ui --suite all --ui
+```
+
+仓库源码使用根目录的 LICENSE，自检时省略 `--distribution`。完整命令及浏览器路径选项见[自检说明](skills/project-visual-report/references/portability.md)。
+
+旧版示例仍可下载：[会议室预约拆解][old-review] · [数据专题][old-data] · [校园照明汇报][old-talk] · [维修数据对照][old-pair]。已有作品可继续使用[旧版构建器](skills/project-visual-report/references/build.md)与[自定义页面示例](examples/repair/)。
+
+</details>
+
+## 文档与版本
+
+- **准备汇报** · [受众和取舍](skills/project-visual-report/references/report-workflow.md) · [时长规划](skills/project-visual-report/references/timing.md) · [定制与验收](skills/project-visual-report/references/production.md)
+- **理解项目** · [拆解方法](skills/project-visual-report/references/decompose.md) · [业务路径](skills/project-visual-report/references/project-map.md) · [数据关系与指标](skills/project-visual-report/references/atlas.md)
+- **版本记录** · [v3.0.0 正式版][release] · [Beta 2][beta] · [v2.4.0][previous] · [所有历史版本][history]
+
+## English
+
+Project Visual Report is an open-source Agent Skill for turning project documents, code and data into self-contained, offline HTML. Create a [timed presentation][demo] or use the [interactive walkthrough][explore] to try a rule, trace a decision and inspect the underlying data. The examples are in Chinese. [Download the skill][install] or [read the release notes][release].
 
 [MIT](LICENSE) © 2026 ccking78
+
+[install]: https://github.com/ccking78/project-visual-report/releases/download/v3.0.0/project-visual-report.zip
+[brief]: https://github.com/ccking78/project-visual-report/releases/download/v3.0.0/repair-brief.html
+[demo]: https://github.com/ccking78/project-visual-report/releases/download/v3.0.0/repair-report.html
+[explore]: https://github.com/ccking78/project-visual-report/releases/download/v3.0.0/repair-explore.html
+[food]: https://github.com/ccking78/project-visual-report/releases/download/v3.0.0-beta.2/fandiandao-beta2-demo.html
+[old-review]: https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-review.html
+[old-data]: https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/room-booking-data.html
+[old-talk]: https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/campus-lighting.html
+[old-pair]: https://github.com/ccking78/project-visual-report/releases/download/v2.4.0/repair-dimensions.html
+[release]: https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0
+[beta]: https://github.com/ccking78/project-visual-report/releases/tag/v3.0.0-beta.2
+[previous]: https://github.com/ccking78/project-visual-report/releases/tag/v2.4.0
+[history]: https://github.com/ccking78/project-visual-report/releases
