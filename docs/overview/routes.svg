@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="304" viewBox="0 0 1250 304" role="img" aria-labelledby="pvr-clock pvr-cuedesc">
+<title id="pvr-clock">同一份汇报的两条演讲路线</title>
+<desc id="pvr-cuedesc">一分钟讲前两页，预留四秒。三分钟讲全五页，预留十二秒。</desc>
+<rect x="1" y="1" width="1248" height="302" rx="22" stroke="#c6ddda" stroke-width="2" fill="#f1f8f7"/>
+<g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="239.0" y="53" font-size="25" font-weight="660" fill="#007568" text-anchor="middle" letter-spacing="0">1 分钟   ·   2 页   ·   机动 4 秒</text>
+<path d="M52 89v-13H426.0v13" stroke="#007568" stroke-linejoin="round" stroke-width="3" fill="none"/>
+<text x="625.0" y="276" font-size="25" font-weight="660" fill="#0c4946" text-anchor="middle" letter-spacing="0">3 分钟   ·   5 页   ·   机动 12 秒</text>
+<path d="M52 215v13H1198v-13" stroke="#0c4946" stroke-linejoin="round" stroke-width="3" fill="none"/>
+<rect x="49.000" y="102" width="184.000" height="100" rx="13" fill="#006e61"/>
+<text x="141.0" y="146" font-size="25" font-weight="650" fill="#eefffa" text-anchor="middle" letter-spacing="0">全景蓝图</text>
+<text x="141.0" y="182" font-size="23" font-weight="520" fill="#daf8f0" text-anchor="middle" letter-spacing="0">28 秒</text>
+<rect x="245.000" y="102" width="184.000" height="100" rx="13" fill="#086256"/>
+<text x="337.0" y="146" font-size="25" font-weight="650" fill="#eefffa" text-anchor="middle" letter-spacing="0">岗位与结果</text>
+<text x="337.0" y="182" font-size="23" font-weight="520" fill="#daf8f0" text-anchor="middle" letter-spacing="0">28 秒</text>
+<rect x="441.000" y="102" width="210.286" height="100" rx="13" fill="#d4e9e6"/>
+<text x="546.1428571428571" y="146" font-size="25" font-weight="650" fill="#112e37" text-anchor="middle" letter-spacing="0">技术架构</text>
+<text x="546.1428571428571" y="182" font-size="23" font-weight="520" fill="#3f626c" text-anchor="middle" letter-spacing="0">32 秒</text>
+<rect x="663.286" y="102" width="262.857" height="100" rx="13" fill="#d4e9e6"/>
+<text x="794.7142857142857" y="146" font-size="25" font-weight="650" fill="#112e37" text-anchor="middle" letter-spacing="0">数据维度</text>
+<text x="794.7142857142857" y="182" font-size="23" font-weight="520" fill="#3f626c" text-anchor="middle" letter-spacing="0">40 秒</text>
+<rect x="938.143" y="102" width="262.857" height="100" rx="13" fill="#d4e9e6"/>
+<text x="1069.5714285714284" y="146" font-size="25" font-weight="650" fill="#112e37" text-anchor="middle" letter-spacing="0">验收闭环</text>
+<text x="1069.5714285714284" y="182" font-size="23" font-weight="520" fill="#3f626c" text-anchor="middle" letter-spacing="0">40 秒</text>
+</g></svg>

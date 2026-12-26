@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="530" viewBox="0 0 680 530" role="img" aria-labelledby="pvr-clock pvr-cuedesc">
+<title id="pvr-clock">同一份汇报的两条演讲路线</title>
+<desc id="pvr-cuedesc">一分钟讲前两页，预留四秒。三分钟讲全五页，预留十二秒。</desc>
+<rect x="1" y="1" width="678" height="528" rx="22" stroke="#c6ddda" stroke-width="2" fill="#f1f8f7"/>
+<g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="40" y="67" font-size="28" font-weight="650" fill="#112e37" text-anchor="start" letter-spacing="0">讲解顺序</text>
+<text x="430" y="67" font-size="29" font-weight="700" fill="#007568" text-anchor="middle" letter-spacing="0">1 分钟</text>
+<text x="577" y="67" font-size="29" font-weight="700" fill="#0c4946" text-anchor="middle" letter-spacing="0">3 分钟</text>
+<path d="M36 91H644 M36 437H644" stroke="#c4dad7" stroke-width="2"/>
+<path d="M430 131v66" stroke="#007568" stroke-width="5"/>
+<text x="430" y="489" font-size="29" font-weight="700" fill="#007568" text-anchor="middle" letter-spacing="0">4 秒</text>
+<path d="M577 131v264" stroke="#0c4946" stroke-width="5"/>
+<text x="577" y="489" font-size="29" font-weight="700" fill="#0c4946" text-anchor="middle" letter-spacing="0">12 秒</text>
+<text x="40" y="141" font-size="28" font-weight="600" fill="#112e37" text-anchor="start" letter-spacing="0">全景蓝图</text>
+<text x="314" y="141" font-size="28" font-weight="500" fill="#3f626c" text-anchor="end" letter-spacing="0">28 秒</text>
+<circle cx="430" cy="131" r="14" fill="#007568"/><path d="m424 131 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="577" cy="131" r="14" fill="#0c4946"/><path d="m571 131 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="207" font-size="28" font-weight="600" fill="#112e37" text-anchor="start" letter-spacing="0">岗位与结果</text>
+<text x="314" y="207" font-size="28" font-weight="500" fill="#3f626c" text-anchor="end" letter-spacing="0">28 秒</text>
+<circle cx="430" cy="197" r="14" fill="#007568"/><path d="m424 197 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="577" cy="197" r="14" fill="#0c4946"/><path d="m571 197 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="273" font-size="28" font-weight="600" fill="#112e37" text-anchor="start" letter-spacing="0">技术架构</text>
+<text x="314" y="273" font-size="28" font-weight="500" fill="#3f626c" text-anchor="end" letter-spacing="0">32 秒</text>
+<path d="M421 263h18" stroke="#9db8b7" stroke-width="4" stroke-linecap="round"/>
+<circle cx="577" cy="263" r="14" fill="#0c4946"/><path d="m571 263 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="339" font-size="28" font-weight="600" fill="#112e37" text-anchor="start" letter-spacing="0">数据维度</text>
+<text x="314" y="339" font-size="28" font-weight="500" fill="#3f626c" text-anchor="end" letter-spacing="0">40 秒</text>
+<path d="M421 329h18" stroke="#9db8b7" stroke-width="4" stroke-linecap="round"/>
+<circle cx="577" cy="329" r="14" fill="#0c4946"/><path d="m571 329 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="405" font-size="28" font-weight="600" fill="#112e37" text-anchor="start" letter-spacing="0">验收闭环</text>
+<text x="314" y="405" font-size="28" font-weight="500" fill="#3f626c" text-anchor="end" letter-spacing="0">40 秒</text>
+<path d="M421 395h18" stroke="#9db8b7" stroke-width="4" stroke-linecap="round"/>
+<circle cx="577" cy="395" r="14" fill="#0c4946"/><path d="m571 395 4 4 8-9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="489" font-size="27" font-weight="570" fill="#3f626c" text-anchor="start" letter-spacing="0">预留机动时间</text>
+</g></svg>
